@@ -8,7 +8,7 @@
   <!-- Google Fonts hỗ trợ tiếng Việt sắc nét -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,13 +18,14 @@
 
   <style>
     /* ==========================================================================
-       1. HỆ THỐNG DESIGN TOKENS CHO 4 BỘ GIAO DIỆN
+       1. HỆ THỐNG DESIGN TOKENS CHO 10 BỘ GIAO DIỆN
        ========================================================================== */
     :root {
       --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
       --font-oswald: 'Oswald', sans-serif;
       --font-condensed: 'Barlow Condensed', sans-serif;
+      --font-mono: 'Space Mono', monospace;
       --transition-smooth: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -56,16 +57,16 @@
     /* THEME 2: AURORA MOTION-GLASS (#0297DE, #FFFFFF, #D83995) */
     [data-theme="aurora"] {
       --bg-page: #0468B5;
-      --bg-elevated: rgba(8, 72, 134, 0.78);
+      --bg-elevated: rgba(8, 72, 134, 0.94);
       --bg-card: rgba(255, 255, 255, 0.14);
       --bg-card-hover: rgba(255, 255, 255, 0.22);
-      --bg-header: rgba(2, 118, 192, 0.52);
+      --bg-header: rgba(2, 118, 192, 0.56);
       --bg-input: rgba(255, 255, 255, 0.18);
       --border-subtle: rgba(255, 255, 255, 0.28);
       --border-strong: rgba(255, 255, 255, 0.72);
       --text-primary: #FFFFFF;
       --text-secondary: rgba(255, 255, 255, 0.88);
-      --text-muted: rgba(255, 255, 255, 0.7);
+      --text-muted: rgba(255, 255, 255, 0.72);
       --accent-primary: #D83995;
       --accent-secondary: #0297DE;
       --accent-highlight: #FFFFFF;
@@ -78,13 +79,13 @@
       --fluted-opacity: 0.22;
     }
 
-    /* THEME 3: MIDNIGHT (#02070A, #09318D, #FC734D) */
+    /* THEME 3: MIDNIGHT FLUX (#02070A, #09318D, #FC734D) */
     [data-theme="midnight"] {
       --bg-page: #02070A;
-      --bg-elevated: rgba(9, 17, 34, 0.92);
+      --bg-elevated: rgba(9, 17, 34, 0.96);
       --bg-card: rgba(12, 22, 42, 0.65);
       --bg-card-hover: rgba(18, 34, 66, 0.86);
-      --bg-header: rgba(2, 7, 10, 0.82);
+      --bg-header: rgba(2, 7, 10, 0.84);
       --bg-input: rgba(255, 255, 255, 0.06);
       --border-subtle: rgba(255, 255, 255, 0.12);
       --border-strong: rgba(252, 115, 77, 0.55);
@@ -103,7 +104,7 @@
       --fluted-opacity: 0.36;
     }
 
-    /* THEME 4: KINETIC (#329DD2, #F8FAFC, #EB2F33) */
+    /* THEME 4: KINETIC SPORT (#329DD2, #F8FAFC, #EB2F33) */
     [data-theme="kinetic"] {
       --bg-page: #F8FAFC;
       --bg-elevated: #FFFFFF;
@@ -125,6 +126,156 @@
       --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
       --radius-card: 12px;
       --radius-btn: 8px;
+      --fluted-opacity: 0;
+    }
+
+    /* THEME 5: ORCHID EDITORIAL (#ECE6DC, #050505, #E65BC4) */
+    [data-theme="orchid"] {
+      --bg-page: #ECE6DC;
+      --bg-elevated: #F6F2EB;
+      --bg-card: rgba(255, 252, 247, 0.86);
+      --bg-card-hover: #FFFFFF;
+      --bg-header: rgba(236, 230, 220, 0.92);
+      --bg-input: rgba(255, 255, 255, 0.78);
+      --border-subtle: rgba(5, 5, 5, 0.14);
+      --border-strong: #050505;
+      --text-primary: #050505;
+      --text-secondary: #33312E;
+      --text-muted: #6C675F;
+      --accent-primary: #E65BC4;
+      --accent-secondary: #050505;
+      --accent-highlight: #E65BC4;
+      --accent-text: #FFFFFF;
+      --badge-bg: rgba(230, 91, 196, 0.16);
+      --badge-text: #9E1F80;
+      --shadow-card: 0 14px 34px -18px rgba(5, 5, 5, 0.14);
+      --radius-card: 16px;
+      --radius-btn: 9999px;
+      --fluted-opacity: 0;
+    }
+
+    /* THEME 6: STATIC SURGE (#080F1B, #329DD2, #EB2F33) */
+    [data-theme="surge"] {
+      --bg-page: #080F1B;
+      --bg-elevated: #0E192C;
+      --bg-card: rgba(13, 23, 41, 0.92);
+      --bg-card-hover: rgba(18, 33, 58, 0.98);
+      --bg-header: rgba(8, 15, 27, 0.92);
+      --bg-input: rgba(50, 157, 210, 0.08);
+      --border-subtle: rgba(50, 157, 210, 0.26);
+      --border-strong: #329DD2;
+      --text-primary: #F1F5F9;
+      --text-secondary: #A4CCE3;
+      --text-muted: #6B8FA9;
+      --accent-primary: #EB2F33;
+      --accent-secondary: #329DD2;
+      --accent-highlight: #329DD2;
+      --accent-text: #FFFFFF;
+      --badge-bg: rgba(50, 157, 210, 0.16);
+      --badge-text: #56B8E8;
+      --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+      --radius-card: 4px;
+      --radius-btn: 4px;
+      --fluted-opacity: 0;
+    }
+
+    /* THEME 7: MATCHA ZEN (#F4F5EF, #1C352D, #65A30D, #D9C5B2) */
+    [data-theme="matcha"] {
+      --bg-page: #F4F5EF;
+      --bg-elevated: #FAFBF7;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #EEF2E4;
+      --bg-header: rgba(244, 245, 239, 0.92);
+      --bg-input: #FFFFFF;
+      --border-subtle: rgba(28, 53, 45, 0.14);
+      --border-strong: #1C352D;
+      --text-primary: #1C352D;
+      --text-secondary: #3F594F;
+      --text-muted: #6B8077;
+      --accent-primary: #65A30D;
+      --accent-secondary: #1C352D;
+      --accent-highlight: #D9C5B2;
+      --accent-text: #FFFFFF;
+      --badge-bg: #E7EED8;
+      --badge-text: #365314;
+      --shadow-card: 0 12px 30px -16px rgba(28, 53, 45, 0.14);
+      --radius-card: 22px;
+      --radius-btn: 9999px;
+      --fluted-opacity: 0;
+    }
+
+    /* THEME 8: CYBER ACID (#0A0A0D, #CCFF00, #8B5CF6) */
+    [data-theme="cyber"] {
+      --bg-page: #0A0A0D;
+      --bg-elevated: #14141A;
+      --bg-card: rgba(18, 18, 24, 0.92);
+      --bg-card-hover: rgba(26, 26, 36, 0.98);
+      --bg-header: rgba(10, 10, 13, 0.9);
+      --bg-input: rgba(255, 255, 255, 0.05);
+      --border-subtle: rgba(204, 255, 0, 0.22);
+      --border-strong: #CCFF00;
+      --text-primary: #F8FAFC;
+      --text-secondary: #B4B8C5;
+      --text-muted: #787D8F;
+      --accent-primary: #CCFF00;
+      --accent-secondary: #8B5CF6;
+      --accent-highlight: #CCFF00;
+      --accent-text: #0A0A0D;
+      --badge-bg: rgba(139, 92, 246, 0.22);
+      --badge-text: #C4B5FD;
+      --shadow-card: 0 18px 44px -20px rgba(0, 0, 0, 0.9);
+      --radius-card: 6px;
+      --radius-btn: 4px;
+      --fluted-opacity: 0;
+    }
+
+    /* THEME 9: TERRACOTTA SUN (#FAF3EB, #2B1E1A, #C8553D, #E6A13C) */
+    [data-theme="terracotta"] {
+      --bg-page: #FAF3EB;
+      --bg-elevated: #FFF9F2;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F7EBDD;
+      --bg-header: rgba(250, 243, 235, 0.93);
+      --bg-input: #FFFFFF;
+      --border-subtle: rgba(43, 30, 26, 0.14);
+      --border-strong: #C8553D;
+      --text-primary: #2B1E1A;
+      --text-secondary: #5C453D;
+      --text-muted: #876E64;
+      --accent-primary: #C8553D;
+      --accent-secondary: #E6A13C;
+      --accent-highlight: #E6A13C;
+      --accent-text: #FFFFFF;
+      --badge-bg: rgba(230, 161, 60, 0.2);
+      --badge-text: #8C4A10;
+      --shadow-card: 0 14px 32px -16px rgba(138, 63, 41, 0.16);
+      --radius-card: 18px;
+      --radius-btn: 9999px;
+      --fluted-opacity: 0;
+    }
+
+    /* THEME 10: SWISS COBALT (#FFFFFF, #09090B, #1D4ED8, #FACC15) */
+    [data-theme="cobalt"] {
+      --bg-page: #FFFFFF;
+      --bg-elevated: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F1F5F9;
+      --bg-header: rgba(255, 255, 255, 0.95);
+      --bg-input: #FFFFFF;
+      --border-subtle: #18181B;
+      --border-strong: #1D4ED8;
+      --text-primary: #09090B;
+      --text-secondary: #3F3F46;
+      --text-muted: #71717A;
+      --accent-primary: #1D4ED8;
+      --accent-secondary: #09090B;
+      --accent-highlight: #FACC15;
+      --accent-text: #FFFFFF;
+      --badge-bg: #FACC15;
+      --badge-text: #09090B;
+      --shadow-card: 4px 4px 0px #09090B;
+      --radius-card: 4px;
+      --radius-btn: 4px;
       --fluted-opacity: 0;
     }
 
@@ -151,6 +302,37 @@
         radial-gradient(circle at 72% 76%, rgba(216, 57, 149, 0.88) 0%, transparent 54%),
         linear-gradient(135deg, #0284C7 0%, #1D4ED8 45%, #A21CAF 100%);
       background-attachment: fixed;
+    }
+
+    /* Lưới dọc tạp chí cho Orchid Editorial */
+    [data-theme="orchid"] body {
+      background-color: #ECE6DC;
+      background-image: linear-gradient(90deg, rgba(5, 5, 5, 0.045) 1px, transparent 1px);
+      background-size: 16.666% 100%;
+    }
+
+    /* Lưới kỹ thuật mảnh cho Static Surge */
+    [data-theme="surge"] body {
+      background-color: #080F1B;
+      background-image:
+        linear-gradient(90deg, rgba(50, 157, 210, 0.06) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(50, 157, 210, 0.05) 1px, transparent 1px);
+      background-size: 68px 68px;
+    }
+
+    /* Nền dot-matrix tối cho Cyber Acid */
+    [data-theme="cyber"] body {
+      background-color: #0A0A0D;
+      background-image: radial-gradient(rgba(204, 255, 0, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Hiệu ứng phát sáng hồng lan cho Orchid */
+    .orchid-glow-text {
+      color: #050505;
+      text-shadow:
+        0 0 22px rgba(230, 91, 196, 0.85),
+        0 0 46px rgba(230, 91, 196, 0.48);
     }
 
     /* Kính sọc dọc (Fluted / Ribbed Glass Overlay) */
@@ -207,7 +389,19 @@
     [data-theme="yuzu"] .surface-card,
     [data-theme="yuzu"] .surface-static,
     [data-theme="kinetic"] .surface-card,
-    [data-theme="kinetic"] .surface-static {
+    [data-theme="kinetic"] .surface-static,
+    [data-theme="orchid"] .surface-card,
+    [data-theme="orchid"] .surface-static,
+    [data-theme="surge"] .surface-card,
+    [data-theme="surge"] .surface-static,
+    [data-theme="matcha"] .surface-card,
+    [data-theme="matcha"] .surface-static,
+    [data-theme="cyber"] .surface-card,
+    [data-theme="cyber"] .surface-static,
+    [data-theme="terracotta"] .surface-card,
+    [data-theme="terracotta"] .surface-static,
+    [data-theme="cobalt"] .surface-card,
+    [data-theme="cobalt"] .surface-static {
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
@@ -223,10 +417,23 @@
       letter-spacing: 0.01em;
     }
 
-    [data-theme="kinetic"] .section-heading {
+    [data-theme="kinetic"] .section-heading,
+    [data-theme="surge"] .section-heading {
       font-family: var(--font-oswald);
       text-transform: uppercase;
       letter-spacing: 0.02em;
+    }
+
+    [data-theme="terracotta"] .section-heading,
+    [data-theme="matcha"] .section-heading {
+      font-family: var(--font-serif);
+      letter-spacing: -0.01em;
+    }
+
+    [data-theme="cyber"] .section-heading {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
     }
 
     /* Nút bấm chính & phụ */
@@ -297,7 +504,7 @@
 <body class="antialiased">
 
   <!-- ========================================================================
-       HEADER CỐ ĐỊNH + MENU ĐA CẤP + BỘ CHUYỂN ĐỔI 4 THEME
+       HEADER CỐ ĐỊNH + MENU ĐA CẤP + BỘ CHUYỂN ĐỔI 10 THEME STUDIO
        ======================================================================== -->
   <header class="fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300"
           style="background: var(--bg-header); border-color: var(--border-subtle); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
@@ -369,30 +576,46 @@
         </a>
       </nav>
 
-      <!-- Cụm phải: Bộ chuyển đổi 4 Theme + Mobile Menu -->
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1 p-1 rounded-full border" style="background: var(--bg-input); border-color: var(--border-subtle);" role="group" aria-label="Chọn phong cách giao diện">
-          <button type="button" onclick="setTheme('yuzu')" data-theme-btn="yuzu" title="Yuzu Pop (#FD550A / #015D47 / #E8F354)"
-                  class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all">
-            <span class="w-3 h-3 rounded-full border border-black/15" style="background: linear-gradient(135deg, #FD550A 45%, #E8F354 100%);"></span>
-            <span class="hidden xl:inline">Yuzu</span>
+      <!-- Cụm phải: Theme Studio Popover (10 Theme) + Nút chuyển nhanh + Mobile Menu -->
+      <div class="flex items-center gap-2 relative">
+        <!-- Nút mở Theme Studio Popover -->
+        <div class="relative" id="themePickerWrap">
+          <button type="button" id="themePickerBtn" onclick="toggleThemePopover()"
+                  class="flex items-center gap-2 px-3 py-2 rounded-full border text-xs font-bold transition-all hover:opacity-95"
+                  style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);"
+                  aria-haspopup="true" aria-expanded="false" title="Mở bộ chọn 10 phong cách giao diện">
+            <span id="activeThemeSwatches" class="inline-flex items-center -space-x-1"></span>
+            <span id="activeThemeName" class="hidden sm:inline max-w-[110px] truncate">Yuzu Pop</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-75"></i>
           </button>
-          <button type="button" onclick="setTheme('aurora')" data-theme-btn="aurora" title="Aurora Motion-Glass (#0297DE / #D83995)"
-                  class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all">
-            <span class="w-3 h-3 rounded-full border border-white/40" style="background: linear-gradient(135deg, #0297DE, #D83995);"></span>
-            <span class="hidden xl:inline">Aurora</span>
-          </button>
-          <button type="button" onclick="setTheme('midnight')" data-theme-btn="midnight" title="Midnight (#02070A / #09318D / #FC734D)"
-                  class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all">
-            <span class="w-3 h-3 rounded-full border border-white/40" style="background: linear-gradient(135deg, #09318D, #FC734D);"></span>
-            <span class="hidden xl:inline">Midnight</span>
-          </button>
-          <button type="button" onclick="setTheme('kinetic')" data-theme-btn="kinetic" title="Kinetic (#329DD2 / #F8FAFC / #EB2F33)"
-                  class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all">
-            <span class="w-3 h-3 rounded-full border border-slate-400/50" style="background: linear-gradient(135deg, #329DD2, #EB2F33);"></span>
-            <span class="hidden xl:inline">Kinetic</span>
-          </button>
+
+          <!-- Floating Theme Studio Popover (10 themes, 2 columns on desktop) -->
+          <div id="themePopover"
+               class="hidden absolute right-0 top-full mt-2.5 w-[310px] sm:w-[460px] max-h-[75vh] overflow-y-auto rounded-2xl border p-3.5 shadow-2xl z-50"
+               style="background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b" style="border-color: var(--border-subtle);">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider">Theme Studio</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">10 phong cách màu sắc & bố cục</div>
+              </div>
+              <button type="button" onclick="cycleNextTheme()"
+                      class="px-2.5 py-1 rounded-full text-[11px] font-bold border inline-flex items-center gap-1 hover:opacity-90"
+                      style="background: var(--bg-input); border-color: var(--border-subtle);">
+                <i data-lucide="sparkles" class="w-3 h-3" style="color: var(--accent-primary);"></i>
+                <span>Đổi nhanh</span>
+              </button>
+            </div>
+            <div id="desktopThemeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
         </div>
+
+        <!-- Nút chuyển nhanh sang theme kế tiếp -->
+        <button type="button" onclick="cycleNextTheme()"
+                class="p-2 rounded-full border transition-all hover:scale-105"
+                style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);"
+                title="Chuyển nhanh sang màu tiếp theo" aria-label="Chuyển nhanh sang màu tiếp theo">
+          <i data-lucide="palette" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+        </button>
 
         <button type="button" onclick="toggleMobileDrawer()"
                 class="lg:hidden p-2.5 rounded-xl border transition-colors"
@@ -445,23 +668,13 @@
           </a>
         </div>
 
-        <!-- Bộ chọn Theme trong Mobile Drawer -->
+        <!-- Bộ chọn 10 Theme trong Mobile Drawer -->
         <div class="mt-6 pt-5 border-t" style="border-color: var(--border-subtle);">
-          <div class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Giao diện màu sắc</div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setTheme('yuzu')" class="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2" style="border-color: var(--border-subtle);">
-              <span class="w-3 h-3 rounded-full" style="background: #FD550A;"></span> Yuzu Pop
-            </button>
-            <button type="button" onclick="setTheme('aurora')" class="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2" style="border-color: var(--border-subtle);">
-              <span class="w-3 h-3 rounded-full" style="background: #D83995;"></span> Aurora
-            </button>
-            <button type="button" onclick="setTheme('midnight')" class="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2" style="border-color: var(--border-subtle);">
-              <span class="w-3 h-3 rounded-full" style="background: #09318D;"></span> Midnight
-            </button>
-            <button type="button" onclick="setTheme('kinetic')" class="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2" style="border-color: var(--border-subtle);">
-              <span class="w-3 h-3 rounded-full" style="background: #EB2F33;"></span> Kinetic
-            </button>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">10 Giao diện màu sắc</span>
+            <button type="button" onclick="cycleNextTheme()" class="text-[11px] font-bold underline" style="color: var(--accent-primary);">Đổi nhanh</button>
           </div>
+          <div id="mobileThemeGrid" class="grid grid-cols-2 gap-2"></div>
         </div>
       </div>
       <div class="pt-6 text-xs" style="color: var(--text-muted);">© 2026 NOVA HUB.</div>
@@ -508,7 +721,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ========================================================================
-       JAVASCRIPT: DỮ LIỆU TẬP TRUNG + ROUTER + 4 THEME HERO + CÁC TRANG CON
+       JAVASCRIPT: DỮ LIỆU TẬP TRUNG + 10 THEME STUDIO + ROUTER + 5 TRANG CON
        ======================================================================== -->
   <script>
     /* ========================================================================
@@ -719,7 +932,7 @@
             "Biên soạn tài liệu chuyên đề, khung tọa đàm và bộ tiêu chí đánh giá cuộc thi.",
             "Điều phối chương trình cố vấn 1-1 cùng các chuyên gia đầu ngành."
           ],
-          projects: ["Cổng thông tin NOVA HUB v2", "Cẩm nang Kỹ năng Số 2026", "Chương trình Mentorship 1-1"]
+          projects: ["Cổng thông tin NOVA HUB v3", "Cẩm nang Kỹ năng Số 2026", "Chương trình Mentorship 1-1"]
         }
       ],
 
@@ -826,10 +1039,31 @@
     };
 
     /* ========================================================================
-       2. TRẠNG THÁI ỨNG DỤNG (STATE)
+       2. CẤU HÌNH 10 BỘ GIAO DIỆN & TRẠNG THÁI ỨNG DỤNG (STATE)
        ======================================================================== */
+    const THEMES = [
+      { id: 'yuzu',       name: 'Yuzu Pop',        vibe: 'Pop rực rỡ',         mode: 'Sáng', colors: ['#FD550A', '#015D47', '#E8F354'] },
+      { id: 'aurora',     name: 'Aurora Glass',    vibe: 'Kính mờ chuyển sắc', mode: 'Tối',  colors: ['#0297DE', '#D83995', '#FFFFFF'] },
+      { id: 'midnight',   name: 'Midnight Flux',   vibe: 'Studio điện ảnh',    mode: 'Tối',  colors: ['#02070A', '#09318D', '#FC734D'] },
+      { id: 'kinetic',    name: 'Kinetic Sport',   vibe: 'Thể thao sắc nét',   mode: 'Sáng', colors: ['#329DD2', '#F8FAFC', '#EB2F33'] },
+      { id: 'orchid',     name: 'Orchid Editorial',vibe: 'Giấy tạp chí',       mode: 'Sáng', colors: ['#ECE6DC', '#050505', '#E65BC4'] },
+      { id: 'surge',      name: 'Static Surge',    vibe: 'Đồ họa tương phản',  mode: 'Tối',  colors: ['#080F1B', '#329DD2', '#EB2F33'] },
+      { id: 'matcha',     name: 'Matcha Zen',      vibe: 'Tối giản hữu cơ',    mode: 'Sáng', colors: ['#F4F5EF', '#1C352D', '#65A30D'] },
+      { id: 'cyber',      name: 'Cyber Acid',      vibe: 'Công nghệ neon',     mode: 'Tối',  colors: ['#0A0A0D', '#CCFF00', '#8B5CF6'] },
+      { id: 'terracotta', name: 'Terracotta Sun',  vibe: 'Ấm áp Địa Trung Hải',mode: 'Sáng', colors: ['#FAF3EB', '#C8553D', '#E6A13C'] },
+      { id: 'cobalt',     name: 'Swiss Cobalt',    vibe: 'Lưới Thụy Sĩ',       mode: 'Sáng', colors: ['#FFFFFF', '#1D4ED8', '#FACC15'] }
+    ];
+
+    function getStoredTheme() {
+      try {
+        return localStorage.getItem('novahub_theme_v3') || 'yuzu';
+      } catch (err) {
+        return 'yuzu';
+      }
+    }
+
     const state = {
-      theme: localStorage.getItem('novahub_theme_v2') || 'yuzu',
+      theme: getStoredTheme(),
       selectedDeptId: DATA.departments[0].id,
       newsCategory: 'Tất cả',
       newsQuery: '',
@@ -837,31 +1071,100 @@
     };
 
     /* ========================================================================
-       3. QUẢN LÝ 4 BỘ GIAO DIỆN (THEME SWITCHER)
+       3. QUẢN LÝ 10 BỘ GIAO DIỆN (THEME STUDIO SWITCHER)
        ======================================================================== */
-    function setTheme(themeName) {
-      if (!['yuzu', 'aurora', 'midnight', 'kinetic'].includes(themeName)) themeName = 'yuzu';
-      state.theme = themeName;
-      document.documentElement.setAttribute('data-theme', themeName);
-      localStorage.setItem('novahub_theme_v2', themeName);
-      updateThemeButtons();
-      // Nếu đang ở trang chủ, render lại Hero để cập nhật bố cục Visual đặc trưng của theme
+    function setTheme(themeName, showNotice = false) {
+      const found = THEMES.find(t => t.id === themeName) || THEMES[0];
+      state.theme = found.id;
+      document.documentElement.setAttribute('data-theme', found.id);
+      try {
+        localStorage.setItem('novahub_theme_v3', found.id);
+      } catch (err) {
+        // Bỏ qua nếu môi trường iframe giới hạn localStorage
+      }
+      renderThemeSelectors();
+      if (showNotice) {
+        showToast(`Đã chuyển sang giao diện ${found.name} (${found.vibe})`, 'success');
+      }
       if (parseHash().page === 'home') {
         renderCurrentRoute(false);
       }
     }
 
-    function updateThemeButtons() {
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        const isActive = btn.dataset.themeBtn === state.theme;
-        if (isActive) {
-          btn.style.background = 'var(--accent-primary)';
-          btn.style.color = '#FFFFFF';
-        } else {
-          btn.style.background = 'transparent';
-          btn.style.color = 'var(--text-secondary)';
-        }
-      });
+    function cycleNextTheme() {
+      const idx = THEMES.findIndex(t => t.id === state.theme);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      setTheme(next.id, true);
+    }
+
+    function toggleThemePopover(forceClose = false) {
+      const pop = document.getElementById('themePopover');
+      const btn = document.getElementById('themePickerBtn');
+      if (!pop || !btn) return;
+      const shouldHide = forceClose || !pop.classList.contains('hidden');
+      pop.classList.toggle('hidden', shouldHide);
+      btn.setAttribute('aria-expanded', String(!shouldHide));
+    }
+
+    function renderThemeSelectors() {
+      const active = THEMES.find(t => t.id === state.theme) || THEMES[0];
+      const swatchesEl = document.getElementById('activeThemeSwatches');
+      const nameEl = document.getElementById('activeThemeName');
+
+      if (swatchesEl) {
+        swatchesEl.innerHTML = active.colors.map(c =>
+          `<span class="w-3 h-3 rounded-full border border-black/20" style="background:${c};"></span>`
+        ).join('');
+      }
+      if (nameEl) nameEl.textContent = active.name;
+
+      // Render Desktop Theme Studio Grid
+      const desktopGrid = document.getElementById('desktopThemeGrid');
+      if (desktopGrid) {
+        desktopGrid.innerHTML = THEMES.map(t => {
+          const isCurrent = t.id === state.theme;
+          return `
+            <button type="button" onclick="setTheme('${t.id}'); toggleThemePopover(true);"
+                    class="w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 hover:opacity-95"
+                    style="background: ${isCurrent ? 'var(--badge-bg)' : 'var(--bg-input)'}; border-color: ${isCurrent ? 'var(--accent-primary)' : 'var(--border-subtle)'};">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="inline-flex h-2.5 w-10 rounded-full overflow-hidden border border-black/15 shrink-0">
+                    <span class="flex-1" style="background:${t.colors[0]};"></span>
+                    <span class="flex-1" style="background:${t.colors[1]};"></span>
+                    <span class="flex-1" style="background:${t.colors[2]};"></span>
+                  </span>
+                  <span class="text-[10px] font-bold px-1.5 rounded border opacity-75" style="border-color: var(--border-subtle);">${t.mode}</span>
+                </div>
+                <div class="text-xs font-extrabold truncate">${t.name}</div>
+                <div class="text-[11px] truncate" style="color: var(--text-muted);">${t.vibe}</div>
+              </div>
+              ${isCurrent ? `<i data-lucide="check" class="w-4 h-4 shrink-0" style="color: var(--accent-primary);"></i>` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Render Mobile Drawer 10-Theme Grid
+      const mobileGrid = document.getElementById('mobileThemeGrid');
+      if (mobileGrid) {
+        mobileGrid.innerHTML = THEMES.map(t => {
+          const isCurrent = t.id === state.theme;
+          return `
+            <button type="button" onclick="setTheme('${t.id}')"
+                    class="p-2.5 rounded-xl border text-left text-xs font-bold flex items-center gap-2 transition-all"
+                    style="background: ${isCurrent ? 'var(--badge-bg)' : 'var(--bg-input)'}; border-color: ${isCurrent ? 'var(--accent-primary)' : 'var(--border-subtle)'};">
+              <span class="inline-flex -space-x-1 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full border border-black/20" style="background:${t.colors[0]};"></span>
+                <span class="w-2.5 h-2.5 rounded-full border border-black/20" style="background:${t.colors[2]};"></span>
+              </span>
+              <span class="truncate">${t.name}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
     }
 
     /* ========================================================================
@@ -918,6 +1221,7 @@
     function renderCurrentRoute(shouldScrollTop = true) {
       const { page, sub } = parseHash();
       const root = document.getElementById('appRoot');
+      if (!root) return;
       updateActiveNav(page);
 
       let html = '';
@@ -938,7 +1242,7 @@
       }
 
       root.innerHTML = `<div class="page-enter">${html}</div>`;
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       if (shouldScrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
 
       if (page === 'home') bindHomeSearch();
@@ -947,15 +1251,231 @@
     }
 
     /* ========================================================================
-       5. TRANG CHỦ (#home): THANH TÌM KIẾM TOÀN TRANG + HERO 4 STYLE + BENTO
+       5. TRANG CHỦ (#home): THANH TÌM KIẾM TOÀN TRANG + HERO 10 STYLE + BENTO
        ======================================================================== */
     function renderThemeHero() {
+      if (state.theme === 'orchid') {
+        return `
+          <!-- HERO VISUAL: ORCHID EDITORIAL -->
+          <section class="relative overflow-hidden rounded-[22px] mb-8 border shadow-xl p-7 sm:p-11 lg:p-14"
+                   style="background-color: #ECE6DC; border-color: rgba(5,5,5,0.16); background-image: linear-gradient(90deg, rgba(5,5,5,0.05) 1px, transparent 1px); background-size: 16.666% 100%;">
+            <div class="pointer-events-none absolute -top-10 right-6 w-72 h-72 sm:w-96 sm:h-96 rounded-full opacity-75 blur-3xl"
+                 style="background: radial-gradient(circle, #E65BC4 0%, rgba(230,91,196,0.35) 45%, transparent 72%);"></div>
+            <div class="pointer-events-none absolute -bottom-16 left-1/3 w-72 h-72 rounded-full opacity-55 blur-3xl"
+                 style="background: radial-gradient(circle, #E65BC4 0%, rgba(168,38,140,0.28) 50%, transparent 75%);"></div>
+            <div class="relative z-10 flex flex-col justify-between min-h-[290px]">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-7 text-[11px] uppercase tracking-[0.16em] font-bold"
+                   style="font-family: var(--font-mono); color: #050505;">
+                <div><div>ORCHID EDITORIAL // NOVA HUB</div><div class="w-8 h-[1.5px] bg-[#050505] mt-2"></div></div>
+                <div class="text-right"><div>MÙA HOẠT ĐỘNG 2026 — 2027</div><div class="opacity-65 mt-0.5">5 BAN CHUYÊN MÔN • 18+ PARTNER</div></div>
+              </div>
+              <h1 class="font-extrabold leading-[0.96] tracking-[-0.04em] my-2" style="font-size: clamp(2.7rem, 7.2vw, 5.4rem); color: #050505;">
+                <span class="block">Mười nghìn</span>
+                <span class="block pl-4 sm:pl-16">ý tưởng <span class="orchid-glow-text">rực nở</span></span>
+              </h1>
+              <div class="mt-8 pt-5 border-t flex flex-col sm:flex-row sm:items-end justify-between gap-5" style="border-color: rgba(5,5,5,0.16);">
+                <p class="text-xs sm:text-sm max-w-md leading-relaxed" style="color: #33312E;">
+                  Không gian cổng thông tin đa trang tinh giản — nơi bản sắc nghệ thuật gặp gỡ năng lực vận hành hiện đại của tập thể NOVA HUB.
+                </p>
+                <a href="#departments" class="inline-flex items-center gap-3 group shrink-0">
+                  <span class="w-11 h-11 rounded-full border border-[#050505] flex items-center justify-center transition-all group-hover:bg-[#E65BC4] group-hover:border-[#E65BC4] group-hover:text-white">
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-xs font-extrabold uppercase tracking-[0.18em]" style="font-family: var(--font-mono); color: #050505;">KHÁM PHÁ</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      if (state.theme === 'surge') {
+        return `
+          <!-- HERO VISUAL: STATIC SURGE -->
+          <section class="relative overflow-hidden rounded-[4px] mb-8 border shadow-2xl" style="background: #080F1B; border-color: rgba(50,157,210,0.34);">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r" style="border-color: rgba(50,157,210,0.22);">
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-[0.2em] mb-4" style="font-family: var(--font-mono); color: #329DD2;">STATIC SURGE // STUDIO</div>
+                  <h1 class="uppercase font-bold leading-[0.94] tracking-tight mb-5" style="font-family: var(--font-oswald); font-size: clamp(3rem, 7vw, 5.2rem); color: #329DD2;">
+                    TẠO<br/>NÊN<br/>DẤU ẤN.
+                  </h1>
+                  <p class="text-base sm:text-lg font-bold text-white mb-2">Tổ chức độc lập và văn hóa thị giác.</p>
+                  <p class="text-xs uppercase leading-relaxed tracking-wider max-w-md mb-7" style="font-family: var(--font-mono); color: #56B8E8;">
+                    HỆ SINH THÁI KẾT NỐI 5 BAN HOẠT ĐỘNG, BAN ĐIỀU HÀNH VÀ MẠNG LƯỚI ĐỐI TÁC ĐƯƠNG ĐẠI.
+                  </p>
+                </div>
+                <div>
+                  <a href="#departments" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-[4px] text-xs font-extrabold uppercase tracking-[0.14em] text-white transition-transform hover:-translate-y-0.5" style="background: #EB2F33;">
+                    <span>KHÁM PHÁ HỆ SINH THÁI</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+                <div class="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden rounded-[4px] border"
+                     style="border-color: rgba(50,157,210,0.3); background: radial-gradient(ellipse at 72% 28%, rgba(235,47,51,0.92) 0%, transparent 48%), radial-gradient(ellipse at 32% 55%, rgba(50,157,210,0.88) 0%, transparent 56%), linear-gradient(125deg, #061021 0%, #0E3560 48%, #080F1B 100%);">
+                  <svg class="absolute inset-0 w-full h-full opacity-65 mix-blend-screen" viewBox="0 0 600 320" preserveAspectRatio="none">
+                    <path d="M0 190 C 120 110, 240 260, 380 150 C 480 75, 540 130, 600 80 L600 320 L0 320 Z" fill="rgba(50,157,210,0.65)"/>
+                    <path d="M0 240 C 160 170, 290 290, 440 195 C 520 145, 560 185, 600 155 L600 320 L0 320 Z" fill="rgba(235,47,51,0.7)"/>
+                  </svg>
+                </div>
+                <div class="mt-4 flex items-center gap-3">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.16em] shrink-0" style="font-family: var(--font-mono); color: #329DD2;">01 / KHÔNG GIAN ĐA CHIỀU</span>
+                  <div class="h-[1.5px] flex-1" style="background: #EB2F33;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="px-7 sm:px-10 py-3.5 border-t flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold uppercase tracking-[0.22em]"
+                 style="font-family: var(--font-mono); border-color: rgba(50,157,210,0.24); color: #A4CCE3;">
+              <span>BẢN SẮC</span><span class="opacity-45">/</span><span>KỸ THUẬT SỐ</span><span class="opacity-45">/</span><span>VĂN HÓA</span><span class="opacity-45">/</span><span>THỬ NGHIỆM</span>
+            </div>
+          </section>
+        `;
+      }
+
+      if (state.theme === 'matcha') {
+        return `
+          <!-- HERO VISUAL: MATCHA ZEN -->
+          <section class="relative overflow-hidden rounded-[26px] mb-8 border p-7 sm:p-11 lg:p-14 shadow-lg"
+                   style="background: linear-gradient(135deg, #1C352D 0%, #27493E 62%, #365314 100%); border-color: #1C352D; color: #F4F5EF;">
+            <div class="pointer-events-none absolute -right-12 -top-12 w-72 h-72 rounded-full opacity-25" style="background: #D9C5B2;"></div>
+            <div class="pointer-events-none absolute right-24 -bottom-16 w-56 h-56 rounded-full opacity-20" style="background: #65A30D;"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8">
+                <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-5" style="background: rgba(217,197,178,0.22); color: #E7EED8;">
+                  MATCHA ZEN • HỆ SINH THÁI BỀN VỮNG
+                </span>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4" style="font-family: var(--font-serif);">
+                  Tĩnh tại trong tư duy,<br/><span class="italic" style="color: #D9C5B2;">vững vàng trong hành động.</span>
+                </h1>
+                <p class="text-sm sm:text-base text-[#E7EED8]/85 max-w-xl leading-relaxed mb-6">
+                  Nuôi dưỡng cộng đồng trẻ sáng tạo thông qua 5 Ban chuyên môn gắn kết, quy trình minh bạch và những giá trị bền bỉ theo thời gian.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="#departments" class="px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2 transition-transform hover:-translate-y-0.5" style="background: #65A30D; color: #FFFFFF;">
+                    <span>Khám phá 5 Ban</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                  <a href="#about/mission" class="px-6 py-3 rounded-full text-sm font-semibold border border-white/30 hover:bg-white/10 transition-colors">
+                    Mục tiêu hoạt động
+                  </a>
+                </div>
+              </div>
+              <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-2xl border border-white/15 bg-white/5">
+                  <div class="text-2xl font-extrabold" style="color: #D9C5B2;">122</div>
+                  <div class="text-xs text-[#E7EED8]/80 mt-1">Thành viên gắn kết</div>
+                </div>
+                <div class="p-4 rounded-2xl border border-white/15 bg-white/5">
+                  <div class="text-2xl font-extrabold" style="color: #D9C5B2;">36+</div>
+                  <div class="text-xs text-[#E7EED8]/80 mt-1">Dự án cộng đồng</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      if (state.theme === 'cyber') {
+        return `
+          <!-- HERO VISUAL: CYBER ACID -->
+          <section class="relative overflow-hidden rounded-[6px] mb-8 border-2 p-7 sm:p-10 lg:p-12 shadow-2xl"
+                   style="background: radial-gradient(circle at 85% 20%, rgba(139,92,246,0.34) 0%, transparent 45%), #0D0D12; border-color: #CCFF00; color: #F8FAFC;">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] text-xs font-bold uppercase mb-5 border"
+                     style="font-family: var(--font-mono); border-color: #8B5CF6; background: rgba(139,92,246,0.18); color: #C4B5FD;">
+                  <span class="w-2 h-2 rounded-full bg-[#CCFF00] animate-pulse"></span>
+                  <span>SYS.ONLINE // CYBER ACID v3.0</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold uppercase leading-[1.04] mb-4" style="font-family: var(--font-mono);">
+                  KÍCH HOẠT <span style="color: #CCFF00;">TỐC ĐỘ</span><br/>CỘNG ĐỒNG SỐ.
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300 max-w-xl mb-6">
+                  Cổng thông tin tổ chức thế hệ mới — kết nối trực tiếp Ban điều hành, 5 Tổ đội chuyên môn và kho dữ liệu Bảng tin thời gian thực.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="#departments" class="px-6 py-3 rounded-[4px] text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center gap-2"
+                     style="background: #CCFF00; color: #0A0A0D; font-family: var(--font-mono);">
+                    <span>TRUY CẬP TỔ ĐỘI</span><i data-lucide="terminal" class="w-4 h-4"></i>
+                  </a>
+                  <a href="#news" class="px-6 py-3 rounded-[4px] text-xs sm:text-sm font-bold uppercase border border-white/25 hover:border-[#CCFF00] transition-colors"
+                     style="font-family: var(--font-mono);">
+                    BẢNG TIN MỚI
+                  </a>
+                </div>
+              </div>
+              <div class="lg:col-span-4 p-4 rounded-[6px] border text-xs space-y-2.5"
+                   style="font-family: var(--font-mono); background: rgba(0,0,0,0.45); border-color: rgba(204,255,0,0.3);">
+                <div class="flex justify-between"><span class="text-slate-400">STATUS</span><span style="color:#CCFF00;">ACTIVE</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">DEPARTMENTS</span><span>05 UNITS</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">PARTNERS</span><span>18+ ORGS</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">RECRUITMENT</span><span style="color:#C4B5FD;">GEN 08 OPEN</span></div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      if (state.theme === 'terracotta') {
+        return `
+          <!-- HERO VISUAL: TERRACOTTA SUN -->
+          <section class="relative overflow-hidden rounded-[22px] mb-8 border p-7 sm:p-11 lg:p-14 shadow-lg"
+                   style="background: linear-gradient(135deg, #C8553D 0%, #A9402B 58%, #7F2D1D 100%); border-color: #C8553D; color: #FAF3EB;">
+            <div class="pointer-events-none absolute -right-10 -bottom-14 w-64 h-64 rounded-full opacity-30" style="background: #E6A13C;"></div>
+            <div class="relative z-10 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-5"
+                   style="background: rgba(250,243,235,0.16); color: #FDE68A;">
+                <span>TERRACOTTA SUN • ẤN PHẨM CỘNG ĐỒNG</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4" style="font-family: var(--font-serif);">
+                Nơi những câu chuyện <span class="italic" style="color: #FCD34D;">ấm áp</span> tạo nên tầm ảnh hưởng.
+              </h1>
+              <p class="text-sm sm:text-base text-[#FAF3EB]/90 max-w-xl leading-relaxed mb-7">
+                Khám phá hành trình của NOVA HUB qua từng chuyên mục: Ban điều hành tâm huyết, 5 Ban hoạt động năng động và mạng lưới đối tác bền chặt.
+              </p>
+              <a href="#about/board" class="px-6 py-3.5 rounded-full text-sm font-extrabold inline-flex items-center gap-2 shadow-md transition-transform hover:-translate-y-0.5"
+                 style="background: #FAF3EB; color: #2B1E1A;">
+                <span>Gặp gỡ Ban điều hành</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </section>
+        `;
+      }
+
+      if (state.theme === 'cobalt') {
+        return `
+          <!-- HERO VISUAL: SWISS COBALT -->
+          <section class="relative overflow-hidden rounded-[4px] mb-8 border-2 p-7 sm:p-11 lg:p-14"
+                   style="background: #1D4ED8; border-color: #09090B; box-shadow: 6px 6px 0px #09090B; color: #FFFFFF;">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div class="lg:col-span-8">
+                <span class="inline-block px-3 py-1 rounded-[2px] text-xs font-extrabold uppercase tracking-widest mb-5"
+                      style="background: #FACC15; color: #09090B; font-family: var(--font-mono);">
+                  SWISS COBALT // GRID SYSTEM 2026
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[0.98] mb-4 uppercase">
+                  CẤU TRÚC RÕ RÀNG.<br/>TÁC ĐỘNG BỀN VỮNG.
+                </h1>
+                <p class="text-sm sm:text-base text-white/90 max-w-xl">
+                  Thiết kế tối giản chuẩn lưới Thụy Sĩ giúp mọi thành viên và đối tác tra cứu thông tin NOVA HUB nhanh chóng, chính xác trên mọi thiết bị.
+                </p>
+              </div>
+              <div class="lg:col-span-4 flex lg:justify-end">
+                <a href="#departments" class="px-6 py-3.5 rounded-[4px] font-extrabold text-sm uppercase tracking-wider inline-flex items-center gap-2 border-2 transition-transform hover:-translate-y-0.5"
+                   style="background: #FACC15; color: #09090B; border-color: #09090B; box-shadow: 4px 4px 0px #09090B;">
+                  <span>Xem 5 Ban hoạt động</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
       if (state.theme === 'yuzu') {
         return `
           <!-- HERO VISUAL: YUZU POP -->
           <section class="relative overflow-hidden rounded-[28px] mb-8 shadow-2xl border-2"
                    style="background: #FD550A; border-color: #015D47;">
-            <!-- Khối đồ họa hữu cơ màu kem phía nền -->
             <svg class="absolute -bottom-16 -right-12 w-[380px] sm:w-[480px] opacity-95 pointer-events-none" viewBox="0 0 400 400" fill="none">
               <path d="M56 260C22 180 86 78 182 54C278 30 368 92 384 190C400 288 320 374 214 382C108 390 90 340 56 260Z" fill="#FFFBF5"/>
             </svg>
@@ -978,7 +1498,6 @@
                 </p>
               </div>
 
-              <!-- Circular Acid-Lime CTA Badge -->
               <div class="lg:col-span-4 flex lg:justify-end">
                 <a href="#departments"
                    class="w-36 h-36 sm:w-40 sm:h-40 rounded-full flex flex-col items-center justify-center text-center p-4 shadow-xl border-2 transition-transform hover:scale-105 hover:rotate-3"
@@ -989,7 +1508,6 @@
               </div>
             </div>
 
-            <!-- Dải sọc caro xanh ngọc - trắng đặc trưng -->
             <div class="yuzu-stripe-trim relative z-10"></div>
           </section>
         `;
@@ -1025,7 +1543,6 @@
                 </div>
               </div>
 
-              <!-- Thẻ kính mờ nổi bên phải (Floating Schedule / Highlight Cards) -->
               <div class="lg:col-span-5 space-y-3.5">
                 <div class="p-4 rounded-2xl border border-white/30 bg-white/15 backdrop-blur-xl shadow-lg">
                   <div class="flex items-center justify-between text-xs text-white/80 mb-1.5">
@@ -1085,7 +1602,7 @@
         `;
       }
 
-      // THEME 4: KINETIC EDITORIAL
+      // KINETIC EDITORIAL (Default fallback)
       return `
         <!-- HERO VISUAL: KINETIC EDITORIAL -->
         <section class="relative overflow-hidden rounded-[16px] mb-8 shadow-xl p-8 sm:p-12 lg:p-14 text-white"
@@ -1130,7 +1647,7 @@
                      style="color: var(--text-primary);" />
               <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold border"
                    style="border-color: var(--border-subtle); color: var(--text-muted);">/</kbd>
-              <button id="clearSearchBtn" type="button" class="hidden p-1 rounded-full hover:bg-black/10">
+              <button id="clearSearchBtn" type="button" class="hidden p-1 rounded-full hover:bg-black/10" aria-label="Xóa tìm kiếm">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
@@ -1143,7 +1660,7 @@
           </div>
         </section>
 
-        <!-- KHỐI VISUAL CHỦ ĐẠO THÍCH ỨNG THEO 4 THEME -->
+        <!-- KHỐI VISUAL CHỦ ĐẠO THÍCH ỨNG THEO 10 THEME -->
         ${renderThemeHero()}
 
         <!-- PORTAL HUB BENTO GRID (4 THẺ ĐIỀU HƯỚNG NHANH) -->
@@ -1232,11 +1749,17 @@
       `;
     }
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
     function bindHomeSearch() {
       const input = document.getElementById('globalSearchInput');
       const resultsBox = document.getElementById('globalSearchResults');
       const clearBtn = document.getElementById('clearSearchBtn');
-      if (!input) return;
+      if (!input || !resultsBox || !clearBtn) return;
 
       const performSearch = () => {
         const q = input.value.trim().toLowerCase();
@@ -1254,7 +1777,7 @@
 
         const total = matchedBoard.length + matchedDepts.length + matchedNews.length + matchedPartners.length;
         if (total === 0) {
-          resultsBox.innerHTML = `<div class="p-4 text-center text-sm" style="color: var(--text-muted);">Không tìm thấy kết quả cho "<strong>${input.value}</strong>".</div>`;
+          resultsBox.innerHTML = `<div class="p-4 text-center text-sm" style="color: var(--text-muted);">Không tìm thấy kết quả cho "<strong>${escapeHtml(input.value)}</strong>".</div>`;
           resultsBox.classList.remove('hidden');
           return;
         }
@@ -1295,7 +1818,7 @@
 
         resultsBox.innerHTML = html;
         resultsBox.classList.remove('hidden');
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
       };
 
       input.addEventListener('input', performSearch);
@@ -1368,7 +1891,7 @@
 
           <h3 class="section-heading text-xl font-extrabold mb-4">Lộ trình phát triển 3 giai đoạn</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            ${DATA.mission.roadmap.map((step, i) => `
+            ${DATA.mission.roadmap.map(step => `
               <div class="surface-static p-6 relative">
                 <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color: var(--accent-primary);">${step.phase}</div>
                 <h4 class="font-extrabold text-lg mb-2">${step.title}</h4>
@@ -1420,10 +1943,10 @@
             <h1 class="section-heading text-3xl sm:text-4xl font-extrabold mb-2">Về ${DATA.orgName}</h1>
             <p class="text-sm sm:text-base" style="color: var(--text-secondary);">Đội ngũ điều hành, mục tiêu hoạt động và mạng lưới đối tác đồng hành.</p>
           </div>
-          <div class="inline-flex p-1.5 rounded-2xl border self-start" style="background: var(--bg-input); border-color: var(--border-subtle);">
+          <div class="inline-flex flex-wrap p-1.5 rounded-2xl border self-start" style="background: var(--bg-input); border-color: var(--border-subtle);">
             ${Object.entries(tabLabels).map(([key, label]) => `
               <a href="#about/${key}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
-                 style="${activeTab === key ? 'background: var(--accent-primary); color: #FFFFFF;' : 'color: var(--text-secondary);'}">${label}</a>
+                 style="${activeTab === key ? 'background: var(--accent-primary); color: var(--accent-text);' : 'color: var(--text-secondary);'}">${label}</a>
             `).join('')}
           </div>
         </div>
@@ -1460,7 +1983,7 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     /* ========================================================================
@@ -1488,7 +2011,7 @@
                         style="background: ${active ? 'var(--bg-card-hover)' : 'var(--bg-card)'}; border-color: ${active ? 'var(--accent-primary)' : 'var(--border-subtle)'};">
                   <div class="flex items-center gap-3.5">
                     <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                         style="background: ${active ? 'var(--accent-primary)' : 'var(--badge-bg)'}; color: ${active ? '#FFFFFF' : 'var(--badge-text)'};">
+                         style="background: ${active ? 'var(--accent-primary)' : 'var(--badge-bg)'}; color: ${active ? 'var(--accent-text)' : 'var(--badge-text)'};">
                       <i data-lucide="${d.icon}" class="w-5 h-5"></i>
                     </div>
                     <div>
@@ -1593,7 +2116,7 @@
           </div>
           <div class="relative w-full lg:w-80">
             <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60"></i>
-            <input id="newsSearchInput" type="text" value="${state.newsQuery}" placeholder="Lọc nhanh bài viết..."
+            <input id="newsSearchInput" type="text" value="${escapeHtml(state.newsQuery)}" placeholder="Lọc nhanh bài viết..."
                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm focus:outline-none"
                    style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);" />
           </div>
@@ -1603,7 +2126,7 @@
           ${categories.map(cat => `
             <button type="button" onclick="setNewsCategory('${cat}')"
                     class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all"
-                    style="${state.newsCategory === cat ? 'background: var(--accent-primary); color: #FFFFFF; border-color: var(--accent-primary);' : 'background: var(--bg-input); color: var(--text-secondary); border-color: var(--border-subtle);'}">
+                    style="${state.newsCategory === cat ? 'background: var(--accent-primary); color: var(--accent-text); border-color: var(--accent-primary);' : 'background: var(--bg-input); color: var(--text-secondary); border-color: var(--border-subtle);'}">
               ${cat}
             </button>
           `).join('')}
@@ -1707,11 +2230,12 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function closeDetailModal() {
       const modal = document.getElementById('detailModal');
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
@@ -1837,7 +2361,8 @@
        10. TIỆN ÍCH: DRAWER, CLIPBOARD, TOAST, PHÍM TẮT "/"
        ======================================================================== */
     function toggleMobileDrawer() {
-      document.getElementById('mobileDrawer').classList.toggle('hidden');
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('hidden');
     }
 
     function copyText(text, msg) {
@@ -1851,21 +2376,22 @@
         document.execCommand('copy');
         document.body.removeChild(el);
         showToast(msg || 'Đã sao chép!', 'success');
-      } catch {
+      } catch (err) {
         showToast('Không thể sao chép tự động.', 'error');
       }
     }
 
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
       const toast = document.createElement('div');
       toast.className = 'pointer-events-auto px-4 py-3 rounded-xl shadow-2xl border text-sm font-semibold flex items-center gap-2.5 page-enter';
       toast.style.background = type === 'error' ? '#DC2626' : '#0F172A';
       toast.style.color = '#FFFFFF';
       toast.style.borderColor = 'rgba(255,255,255,0.18)';
-      toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(8px)';
@@ -1878,9 +2404,18 @@
        11. KHỞI CHẠY & PHÍM TẮT
        ======================================================================== */
     window.addEventListener('hashchange', () => renderCurrentRoute(true));
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('themePickerWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        toggleThemePopover(true);
+      }
+    });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDetailModal();
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        toggleThemePopover(true);
+      }
+      if (e.key === '/' && document.activeElement && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         const searchEl = document.getElementById('globalSearchInput');
         if (searchEl) {
           e.preventDefault();
