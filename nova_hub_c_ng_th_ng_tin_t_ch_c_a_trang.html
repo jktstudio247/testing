@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA HUB — Cổng Thông Tin & Hệ Sinh Thái Tổ Chức</title>
+
+  <!-- Google Fonts hỗ trợ tiếng Việt sắc nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       1. HỆ THỐNG BIẾN MÀU (DESIGN TOKENS) CHO 3 BỘ GIAO DIỆN
+       ========================================================================== */
+    :root {
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-display: 'Oswald', sans-serif;
+      --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* THEME 1: MIDNIGHT FLUX (#02070A, #09318D, #FC734D) */
+    [data-theme="midnight"] {
+      --bg-page: #02070A;
+      --bg-elevated: rgba(11, 20, 38, 0.72);
+      --bg-card: rgba(12, 22, 42, 0.62);
+      --bg-card-hover: rgba(18, 34, 66, 0.82);
+      --bg-header: rgba(2, 7, 10, 0.78);
+      --bg-input: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(252, 115, 77, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-primary: #FC734D;
+      --accent-secondary: #09318D;
+      --accent-text: #FFFFFF;
+      --badge-bg: rgba(252, 115, 77, 0.14);
+      --badge-text: #FF9476;
+      --shadow-card: 0 20px 50px -18px rgba(0, 0, 0, 0.75);
+      --radius-card: 22px;
+      --radius-btn: 9999px;
+      --hero-bg: radial-gradient(circle at 50% 88%, rgba(252, 115, 77, 0.72) 0%, rgba(9, 49, 141, 0.85) 42%, #02070A 78%);
+      --fluted-opacity: 0.38;
+    }
+
+    /* THEME 2: AURORA GLASS (#0297DE, #FFFFFF, #D83995) */
+    [data-theme="aurora"] {
+      --bg-page: #0565A8;
+      --bg-elevated: rgba(255, 255, 255, 0.16);
+      --bg-card: rgba(255, 255, 255, 0.14);
+      --bg-card-hover: rgba(255, 255, 255, 0.24);
+      --bg-header: rgba(4, 116, 184, 0.65);
+      --bg-input: rgba(255, 255, 255, 0.2);
+      --border-subtle: rgba(255, 255, 255, 0.28);
+      --border-strong: rgba(255, 255, 255, 0.65);
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.86);
+      --text-muted: rgba(255, 255, 255, 0.68);
+      --accent-primary: #D83995;
+      --accent-secondary: #0297DE;
+      --accent-text: #FFFFFF;
+      --badge-bg: rgba(255, 255, 255, 0.22);
+      --badge-text: #FFFFFF;
+      --shadow-card: 0 20px 45px -15px rgba(2, 46, 94, 0.35);
+      --radius-card: 26px;
+      --radius-btn: 9999px;
+      --hero-bg: radial-gradient(circle at 20% 25%, rgba(2, 151, 222, 0.95) 0%, rgba(216, 57, 149, 0.75) 55%, rgba(2, 115, 194, 0.92) 100%);
+      --fluted-opacity: 0.16;
+    }
+
+    /* THEME 3: KINETIC EDITORIAL (#F8FAFC, #3290D2, #EB2F33) */
+    [data-theme="kinetic"] {
+      --bg-page: #F8FAFC;
+      --bg-elevated: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F1F5F9;
+      --bg-header: rgba(248, 250, 252, 0.92);
+      --bg-input: #FFFFFF;
+      --border-subtle: #CBD5E1;
+      --border-strong: #0F172A;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --accent-primary: #EB2F33;
+      --accent-secondary: #3290D2;
+      --accent-text: #FFFFFF;
+      --badge-bg: rgba(50, 144, 210, 0.12);
+      --badge-text: #1D6FA8;
+      --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --hero-bg: linear-gradient(135deg, #3290D2 0%, #1C72B5 62%, #0F4C81 100%);
+      --fluted-opacity: 0;
+    }
+
+    /* ==========================================================================
+       2. BASE STYLES & HIỆU ỨNG NỀN ĐỘNG THEO THEME
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Nền chuyển động riêng cho Aurora Glass */
+    [data-theme="aurora"] body {
+      background: linear-gradient(125deg, #0297DE 0%, #1565C0 38%, #8E24AA 72%, #D83995 100%);
+      background-attachment: fixed;
+    }
+
+    /* Hiệu ứng kính sọc dọc (Fluted / Ribbed Glass Overlay) */
+    .fluted-overlay {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.09) 0px,
+        rgba(255, 255, 255, 0.02) 2px,
+        rgba(0, 0, 0, 0.14) 5px,
+        transparent 9px
+      );
+      opacity: var(--fluted-opacity);
+      pointer-events: none;
+    }
+
+    /* Thẻ kính / thẻ nội dung dùng chung */
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: var(--transition-smooth);
+    }
+
+    .surface-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    .surface-static {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Phong cách Kinetic Editorial có viền kiến trúc sắc nét */
+    [data-theme="kinetic"] .surface-card,
+    [data-theme="kinetic"] .surface-static {
+      border-width: 1.5px;
+      backdrop-filter: none;
+    }
+
+    /* Typography đặc trưng cho từng theme */
+    .hero-title {
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    [data-theme="kinetic"] .hero-title,
+    [data-theme="kinetic"] .section-heading {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    [data-theme="kinetic"] .serif-accent {
+      font-family: var(--font-display);
+      font-style: normal;
+      color: #FFE4E6;
+      text-decoration: underline;
+      text-decoration-color: #EB2F33;
+      text-underline-offset: 6px;
+    }
+
+    /* Nút bấm chính */
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-text);
+      border-radius: var(--radius-btn);
+      transition: var(--transition-smooth);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -8px var(--accent-primary);
+    }
+
+    .btn-outline {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-btn);
+      transition: var(--transition-smooth);
+      font-weight: 500;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-card-hover);
+    }
+
+    /* Hiệu ứng chuyển trang mượt */
+    .page-enter {
+      animation: pageFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dropdown Menu mượt mà */
+    .nav-dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.22s ease;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Thanh cuộn tinh gọn */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-500/30">
+
+  <!-- ========================================================================
+       HEADER CỐ ĐỊNH (GLASSMORPHISM) + MENU ĐA CẤP + BỘ CHUYỂN 3 THEME
+       ======================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300"
+          style="background: var(--bg-header); border-color: var(--border-subtle); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+
+      <!-- Logo tổ chức -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-white shadow-lg transition-transform group-hover:scale-105"
+             style="background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight">NOVA HUB</span>
+          <span class="block text-[11px] font-medium tracking-wider uppercase" style="color: var(--text-muted);">Cổng thông tin tổ chức</span>
+        </div>
+      </a>
+
+      <!-- Điều hướng Desktop -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
+        <a href="#home" data-nav="home" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-colors">
+          Trang chủ
+        </a>
+
+        <!-- Dropdown ABOUT -->
+        <div class="relative nav-dropdown">
+          <a href="#about/board" data-nav="about" class="nav-link px-4 py-2 rounded-full text-sm font-medium inline-flex items-center gap-1.5 transition-colors">
+            <span>About</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 opacity-75"></i>
+          </a>
+          <div class="nav-dropdown-panel absolute left-0 top-full pt-2 w-60 z-50">
+            <div class="surface-static p-2 shadow-2xl" style="background: var(--bg-elevated);">
+              <a href="#about/board" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors hover:bg-white/10">
+                <i data-lucide="users" class="w-4 h-4 shrink-0" style="color: var(--accent-primary);"></i>
+                <div>
+                  <div class="font-semibold">Ban điều hành</div>
+                  <div class="text-xs" style="color: var(--text-muted);">Đội ngũ lãnh đạo nòng cốt</div>
+                </div>
+              </a>
+              <a href="#about/mission" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors hover:bg-white/10">
+                <i data-lucide="target" class="w-4 h-4 shrink-0" style="color: var(--accent-primary);"></i>
+                <div>
+                  <div class="font-semibold">Mục tiêu hoạt động</div>
+                  <div class="text-xs" style="color: var(--text-muted);">Sứ mệnh, tầm nhìn & giá trị</div>
+                </div>
+              </a>
+              <a href="#about/partners" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors hover:bg-white/10">
+                <i data-lucide="handshake" class="w-4 h-4 shrink-0" style="color: var(--accent-primary);"></i>
+                <div>
+                  <div class="font-semibold">Partner</div>
+                  <div class="text-xs" style="color: var(--text-muted);">Đối tác chiến lược & đồng hành</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#teams" data-nav="teams" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-colors">
+          Ban hoạt động
+        </a>
+        <a href="#news" data-nav="news" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-colors">
+          Thông tin / Bảng tin
+        </a>
+        <a href="#contact" data-nav="contact" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-colors">
+          Liên hệ
+        </a>
+      </nav>
+
+      <!-- Cụm công cụ phải: Bộ chuyển đổi 3 Theme + Nút Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <!-- Theme Switcher 3 màu -->
+        <div class="flex items-center gap-1 p-1 rounded-full border" style="background: var(--bg-input); border-color: var(--border-subtle);" role="group" aria-label="Chọn giao diện màu sắc">
+          <button type="button" onclick="setTheme('midnight')" data-theme-btn="midnight"
+                  title="Midnight Flux (Đen xanh & Cam san hô)"
+                  class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all">
+            <span class="w-3 h-3 rounded-full border border-white/40" style="background: linear-gradient(135deg, #09318D, #FC734D);"></span>
+            <span class="hidden sm:inline">Midnight</span>
+          </button>
+          <button type="button" onclick="setTheme('aurora')" data-theme-btn="aurora"
+                  title="Aurora Glass (Xanh dương & Hồng Magenta)"
+                  class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all">
+            <span class="w-3 h-3 rounded-full border border-white/40" style="background: linear-gradient(135deg, #0297DE, #D83995);"></span>
+            <span class="hidden sm:inline">Aurora</span>
+          </button>
+          <button type="button" onclick="setTheme('kinetic')" data-theme-btn="kinetic"
+                  title="Kinetic Editorial (Sáng, Xanh trời & Đỏ nổi bật)"
+                  class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all">
+            <span class="w-3 h-3 rounded-full border border-slate-400/50" style="background: linear-gradient(135deg, #3290D2, #EB2F33);"></span>
+            <span class="hidden sm:inline">Kinetic</span>
+          </button>
+        </div>
+
+        <!-- Nút mở Drawer trên Mobile -->
+        <button type="button" id="mobileMenuBtn" onclick="toggleMobileDrawer()"
+                class="lg:hidden p-2.5 rounded-xl border transition-colors"
+                style="background: var(--bg-input); border-color: var(--border-subtle);"
+                aria-label="Mở menu điều hướng">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MOBILE DRAWER (NGĂN KÉO ĐIỀU HƯỚNG CHO DI ĐỘNG)
+       ======================================================================== -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] p-6 flex flex-col justify-between shadow-2xl border-l overflow-y-auto"
+           style="background: var(--bg-page); border-color: var(--border-subtle);">
+      <div>
+        <div class="flex items-center justify-between pb-5 mb-5 border-b" style="border-color: var(--border-subtle);">
+          <span class="font-extrabold text-lg">NOVA HUB</span>
+          <button type="button" onclick="toggleMobileDrawer()" class="p-2 rounded-xl" style="background: var(--bg-input);">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="space-y-1.5">
+          <a href="#home" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold hover:bg-white/10">
+            <i data-lucide="home" class="w-4 h-4" style="color: var(--accent-primary);"></i> Trang chủ
+          </a>
+          <div class="pt-2 pb-1 px-4 text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">About</div>
+          <a href="#about/board" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-4 py-2.5 pl-7 rounded-xl text-sm font-medium hover:bg-white/10">
+            <i data-lucide="users" class="w-4 h-4 opacity-75"></i> Ban điều hành
+          </a>
+          <a href="#about/mission" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-4 py-2.5 pl-7 rounded-xl text-sm font-medium hover:bg-white/10">
+            <i data-lucide="target" class="w-4 h-4 opacity-75"></i> Mục tiêu hoạt động
+          </a>
+          <a href="#about/partners" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-4 py-2.5 pl-7 rounded-xl text-sm font-medium hover:bg-white/10">
+            <i data-lucide="handshake" class="w-4 h-4 opacity-75"></i> Partner
+          </a>
+          <div class="pt-2"></div>
+          <a href="#teams" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold hover:bg-white/10">
+            <i data-lucide="layers" class="w-4 h-4" style="color: var(--accent-primary);"></i> Ban hoạt động / Tổ đội
+          </a>
+          <a href="#news" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold hover:bg-white/10">
+            <i data-lucide="newspaper" class="w-4 h-4" style="color: var(--accent-primary);"></i> Thông tin / Bảng tin
+          </a>
+          <a href="#contact" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold hover:bg-white/10">
+            <i data-lucide="mail" class="w-4 h-4" style="color: var(--accent-primary);"></i> Liên hệ / Contact
+          </a>
+        </div>
+      </div>
+      <div class="pt-6 mt-6 border-t text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
+        © 2026 NOVA HUB. Thiết kế đa trang hiện đại.
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       KHUNG NỘI DUNG CHÍNH (RENDER TỪNG TRANG CON THEO HASH ROUTE)
+       ======================================================================== -->
+  <main id="appRoot" class="pt-24 pb-16 min-h-[calc(100vh-88px)] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Nội dung trang hiện tại sẽ được JavaScript render vào đây -->
+  </main>
+
+  <!-- ========================================================================
+       FOOTER GỌN GÀNG
+       ======================================================================== -->
+  <footer class="border-t py-8 mt-auto" style="border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm" style="color: var(--text-secondary);">
+      <div class="flex items-center gap-2.5">
+        <span class="font-extrabold" style="color: var(--text-primary);">NOVA HUB</span>
+        <span>•</span>
+        <span>Hệ sinh thái Kết nối & Sáng tạo</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#about/mission" class="hover:underline">Mục tiêu</a>
+        <a href="#teams" class="hover:underline">Tổ đội</a>
+        <a href="#news" class="hover:underline">Bảng tin</a>
+        <a href="#contact" class="hover:underline">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL ĐỌC BÀI VIẾT CHI TIẾT (ARTICLE READER)
+       ======================================================================== -->
+  <div id="articleModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6">
+    <div onclick="closeArticleModal()" class="absolute inset-0 bg-black/75 backdrop-blur-md"></div>
+    <div id="articleModalContent"
+         class="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto surface-static p-6 sm:p-9 shadow-2xl page-enter"
+         style="background: var(--bg-page);">
+      <!-- Nội dung bài viết sẽ được đổ vào đây -->
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST THÔNG BÁO (THAY THẾ HOÀN TOÀN ALERT)
+       ======================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       PHẦN JAVASCRIPT: DỮ LIỆU (DATA) + ROUTER + RENDER TỪNG TRANG
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. KHỐI DỮ LIỆU TỔ CHỨC (BẠN CHỈ CẦN SỬA TẠI ĐÂY ĐỂ THAY ĐỔI NỘI DUNG)
+       ======================================================================== */
+    const DATA = {
+      orgName: "NOVA HUB",
+      tagline: "Kiến tạo giá trị với tốc độ của tư duy mới.",
+
+      // --- BAN ĐIỀU HÀNH (ABOUT -> BOARD) ---
+      board: [
+        {
+          id: "b1",
+          name: "Nguyễn Minh Khôi",
+          role: "Chủ tịch Điều hành",
+          initials: "MK",
+          gradient: "linear-gradient(135deg, #09318D, #FC734D)",
+          bio: "Định hướng chiến lược tổng thể, kết nối mạng lưới đối tác cấp cao và dẫn dắt các sáng kiến cộng đồng trọng điểm.",
+          skills: ["Chiến lược", "Đối ngoại", "Lãnh đạo"],
+          email: "khoi.nguyen@novahub.vn"
+        },
+        {
+          id: "b2",
+          name: "Trần Bảo Ngọc",
+          role: "Phó Chủ tịch Chuyên môn",
+          initials: "BN",
+          gradient: "linear-gradient(135deg, #0297DE, #D83995)",
+          bio: "Phụ trách chất lượng học thuật, điều phối hệ thống dự án nghiên cứu và đào tạo nội bộ cho toàn bộ thành viên.",
+          skills: ["Quản trị dự án", "Nghiên cứu", "Đào tạo"],
+          email: "ngoc.tran@novahub.vn"
+        },
+        {
+          id: "b3",
+          name: "Lê Hoàng Nam",
+          role: "Tổng Thư ký",
+          initials: "HN",
+          gradient: "linear-gradient(135deg, #3290D2, #EB2F33)",
+          bio: "Vận hành quy trình tổ chức, quản trị tài chính minh bạch và điều phối nhịp nhàng giữa 5 Ban hoạt động.",
+          skills: ["Vận hành", "Tài chính", "Hệ thống"],
+          email: "nam.le@novahub.vn"
+        },
+        {
+          id: "b4",
+          name: "Phạm Thảo Vy",
+          role: "Giám đốc Sáng tạo",
+          initials: "TV",
+          gradient: "linear-gradient(135deg, #6366F1, #EC4899)",
+          bio: "Xây dựng bản sắc thương hiệu, chỉ đạo nghệ thuật cho các chiến dịch truyền thông đa nền tảng và ấn phẩm sự kiện.",
+          skills: ["Art Direction", "Branding", "UI/UX"],
+          email: "vy.pham@novahub.vn"
+        }
+      ],
+
+      // --- MỤC TIÊU HOẠT ĐỘNG (ABOUT -> MISSION) ---
+      mission: {
+        statement: "Xây dựng một không gian kết nối chuyên nghiệp nơi các cá nhân trẻ được trao quyền để hiện thực hóa ý tưởng sáng tạo, phát triển năng lực thực chiến và tạo ra tác động tích cực bền vững.",
+        vision: "Trở thành tổ chức tiên phong kiểu mẫu về mô hình vận hành hiện đại, minh bạch và giàu bản sắc sáng tạo vào năm 2028.",
+        values: [
+          { icon: "sparkles", title: "Sáng tạo tiên phong", desc: "Không ngừng thử nghiệm phương pháp mới và nâng chuẩn thẩm mỹ trong mọi sản phẩm." },
+          { icon: "shield-check", title: "Minh bạch & Kỷ luật", desc: "Mọi quy trình vận hành, tài chính và đánh giá đều rõ ràng, chuyên nghiệp." },
+          { icon: "heart-handshake", title: "Kết nối cộng hưởng", desc: "Tôn trọng sự khác biệt và tối ưu sức mạnh phối hợp liên ban." },
+          { icon: "rocket", title: "Thực chiến hiệu quả", desc: "Lấy kết quả đo lường được và giá trị mang lại cho cộng đồng làm thước đo." }
+        ],
+        metrics: [
+          { value: "120+", label: "Thành viên hoạt động" },
+          { value: "36", label: "Dự án & Sự kiện" },
+          { value: "18", label: "Đối tác đồng hành" },
+          { value: "4.9/5", label: "Mức độ hài lòng" }
+        ]
+      },
+
+      // --- ĐỐI TÁC (ABOUT -> PARTNERS) ---
+      partners: [
+        {
+          group: "Đối tác Chiến lược",
+          items: [
+            { name: "APEX VENTURES", tag: "Tài trợ chính", desc: "Đồng hành tài chính và cố vấn chiến lược cho chuỗi sự kiện thường niên." },
+            { name: "CLOUDNEX LABS", tag: "Hạ tầng công nghệ", desc: "Cung cấp giải pháp nền tảng số, không gian làm việc và công cụ cộng tác." },
+            { name: "VANGUARD STUDIO", tag: "Sáng tạo & Sản xuất", desc: "Hỗ trợ sản xuất hình ảnh, phim tài liệu và thiết kế nhận diện quy mô lớn." }
+          ]
+        },
+        {
+          group: "Đối tác Đồng hành",
+          items: [
+            { name: "ORBIT SPACE", tag: "Không gian sự kiện", desc: "Tài trợ địa điểm tổ chức Workshop và Talkshow định kỳ hàng tháng." },
+            { name: "KINETIC ACADEMY", tag: "Đào tạo kỹ năng", desc: "Cung cấp học bổng và giảng viên khách mời cho chương trình ươm mầm." },
+            { name: "GREENPULSE", tag: "Phát triển bền vững", desc: "Phối hợp triển khai các dự án cộng đồng hướng tới môi trường xanh." }
+          ]
+        },
+        {
+          group: "Bảo trợ Truyền thông",
+          items: [
+            { name: "THE MODERN POST", tag: "Báo chí", desc: "Lan tỏa thông tin dự án đến hơn 500.000 độc giả trẻ trên toàn quốc." },
+            { name: "PULSE MEDIA", tag: "Truyền thông số", desc: "Bảo trợ phát sóng trực tiếp và truyền thông đa kênh cho các chiến dịch lớn." }
+          ]
+        }
+      ],
+
+      // --- 5 BAN HOẠT ĐỘNG / TỔ ĐỘI (TEAMS) ---
+      teams: [
+        {
+          id: "truyen-thong",
+          name: "Ban Truyền thông & Thiết kế",
+          shortName: "Truyền thông",
+          icon: "palette",
+          lead: "Đặng Minh Anh",
+          membersCount: 28,
+          summary: "Bộ mặt thương hiệu của tổ chức — nơi biến ý tưởng thành hình ảnh sắc nét, câu chuyện truyền cảm hứng và chiến dịch lan tỏa mạnh mẽ.",
+          responsibilities: [
+            "Quản trị hệ thống kênh truyền thông (Website, Fanpage, Instagram, TikTok).",
+            "Thiết kế bộ nhận diện sự kiện, ấn phẩm đồ họa, motion graphics và video recap.",
+            "Lên kế hoạch nội dung (Content Strategy) và chụp ảnh tư liệu sự kiện."
+          ],
+          projects: ["Chiến dịch Rebranding 2026", "Tạp chí số NOVA Quarterly", "Series Podcast Góc Nhìn Mới"]
+        },
+        {
+          id: "su-kien",
+          name: "Ban Tổ chức Sự kiện",
+          shortName: "Sự kiện",
+          icon: "calendar-check",
+          lead: "Vũ Quốc Bảo",
+          membersCount: 32,
+          summary: "Đội ngũ kiến tạo trải nghiệm trực tiếp — từ ý tưởng kịch bản, dàn dựng sân khấu đến điều phối vận hành chính xác từng phút.",
+          responsibilities: [
+            "Lập kế hoạch tổng thể, kịch bản chương trình và sơ đồ điều phối hiện trường.",
+            "Quản lý hậu cần, âm thanh ánh sáng, check-in và trải nghiệm khách mời.",
+            "Xử lý rủi ro trực tiếp và tổng kết báo cáo sau sự kiện."
+          ],
+          projects: ["NOVA Summit 2026 (1.200 khách)", "Chuỗi Workshop Thực Chiến", "Đêm Gala Kết Nối Thường Niên"]
+        },
+        {
+          id: "chuyen-mon",
+          name: "Ban Chuyên môn",
+          shortName: "Chuyên môn",
+          icon: "cpu",
+          lead: "Nguyễn Hoàng Sơn",
+          membersCount: 24,
+          summary: "Trái tim tri thức của tổ chức — xây dựng nội dung học thuật, cố vấn dự án và tổ chức các buổi chia sẻ chuyên sâu.",
+          responsibilities: [
+            "Biên soạn tài liệu chuyên đề, khung chương trình đào tạo và bộ câu hỏi tọa đàm.",
+            "Kết nối diễn giả, chuyên gia đầu ngành và cố vấn (Mentor).",
+            "Đánh giá chất lượng chuyên môn cho các cuộc thi và sản phẩm nội bộ."
+          ],
+          projects: ["Cẩm nang Kỹ năng Số 2026", "Diễn đàn Tư duy Thiết kế", "Chương trình Mentorship 1-1"]
+        },
+        {
+          id: "doi-ngoai",
+          name: "Ban Đối ngoại & Tài trợ",
+          shortName: "Đối ngoại",
+          icon: "briefcase",
+          lead: "Trịnh Khánh Linh",
+          membersCount: 18,
+          summary: "Cầu nối chiến lược giữa tổ chức với doanh nghiệp, nhà tài trợ và mạng lưới đối tác trong nước lẫn quốc tế.",
+          responsibilities: [
+            "Xây dựng hồ sơ mời tài trợ (Proposal) và đàm phán quyền lợi hợp tác.",
+            "Chăm sóc đối tác, duy trì quan hệ bền vững trước, trong và sau dự án.",
+            "Mở rộng mạng lưới khách mời VIP và đại diện các tổ chức bạn."
+          ],
+          projects: ["Mạng lưới 18 Đối tác Chiến lược", "Quỹ Hỗ trợ Dự án Trẻ", "Hợp tác Giao lưu Liên tổ chức"]
+        },
+        {
+          id: "nhan-su",
+          name: "Ban Nhân sự & Nội vụ",
+          shortName: "Nhân sự",
+          icon: "heart",
+          lead: "Bùi Phương Thảo",
+          membersCount: 18,
+          summary: "Người giữ lửa văn hóa nội bộ — chăm lo trải nghiệm thành viên, tuyển chọn nhân tài và gắn kết tập thể.",
+          responsibilities: [
+            "Tổ chức các đợt tuyển thành viên (Recruitment) và đào tạo hội nhập (Onboarding).",
+            "Theo dõi mức độ gắn kết, đánh giá KPI và khen thưởng định kỳ.",
+            "Tổ chức các hoạt động Team Building, Bonding và lưu trữ hồ sơ nội bộ."
+          ],
+          projects: ["Đợt Tuyển quân Gen 08", "Chương trình Bonding Mùa Hè", "Hệ thống Đánh giá Năng lực Nội bộ"]
+        }
+      ],
+
+      // --- TIN TỨC & BẢNG TIN (NEWS) ---
+      news: [
+        {
+          id: "n1",
+          title: "NOVA Summit 2026 chính thức mở cổng đăng ký với chủ đề 'Tư duy Giao thoa'",
+          category: "Sự kiện",
+          date: "14/12/2026",
+          readTime: "4 phút đọc",
+          featured: true,
+          gradient: "linear-gradient(135deg, #09318D 0%, #FC734D 100%)",
+          excerpt: "Sự kiện thường niên lớn nhất năm quy tụ hơn 15 diễn giả đầu ngành về thiết kế, công nghệ và quản trị sáng tạo cùng không gian triển lãm tương tác.",
+          content: [
+            "NOVA Summit 2026 đánh dấu cột mốc chuyển mình quan trọng với chủ đề 'Tư duy Giao thoa' — nơi công nghệ, nghệ thuật thị giác và quản trị hiện đại gặp gỡ để tạo nên những giải pháp đột phá.",
+            "Chương trình năm nay được thiết kế gồm 3 phiên thảo luận chính, 4 không gian trải nghiệm thực tế và khu vực kết nối trực tiếp cùng các đối tác chiến lược. Người tham dự sẽ nhận được bộ ấn phẩm chuyên đề độc quyền do Ban Chuyên môn và Ban Truyền thông phối hợp biên soạn.",
+            "Cổng đăng ký ưu đãi sớm mở từ ngày 15/12 đến hết ngày 28/12/2026. Mọi thắc mắc về vé nhóm hoặc hợp tác truyền thông vui lòng liên hệ trực tiếp qua trang Liên hệ của chúng tôi."
+          ]
+        },
+        {
+          id: "n2",
+          title: "Thông báo mở đơn tuyển thành viên Gen 08 cho cả 5 Ban hoạt động",
+          category: "Tuyển dụng",
+          date: "10/12/2026",
+          readTime: "3 phút đọc",
+          featured: false,
+          gradient: "linear-gradient(135deg, #0297DE 0%, #D83995 100%)",
+          excerpt: "Cơ hội gia nhập môi trường làm việc chuyên nghiệp, năng động và trực tiếp tham gia vận hành các dự án quy mô lớn trong năm 2027.",
+          content: [
+            "Ban Nhân sự & Nội vụ chính thức khởi động chiến dịch tuyển thành viên Gen 08 dành cho tất cả các bạn trẻ đam mê học hỏi và mong muốn thử sức trong môi trường tổ chức chuyên nghiệp.",
+            "Quy trình tuyển chọn gồm 3 vòng: Nộp hồ sơ trực tuyến, Thử thách nhóm (Teamwork Challenge) và Phỏng vấn trực tiếp cùng Trưởng ban. Không yêu cầu kinh nghiệm dày dặn — chúng tôi tìm kiếm tư duy cầu tiến và tinh thần trách nhiệm cao.",
+            "Hãy khám phá chi tiết 5 Ban hoạt động tại mục Tổ đội để chọn vị trí phù hợp nhất với thế mạnh của bạn."
+          ]
+        },
+        {
+          id: "n3",
+          title: "NOVA HUB ký kết hợp tác chiến lược cùng CloudNex Labs giai đoạn 2026–2028",
+          category: "Tin tức",
+          date: "04/12/2026",
+          readTime: "3 phút đọc",
+          featured: false,
+          gradient: "linear-gradient(135deg, #3290D2 0%, #0F4C81 100%)",
+          excerpt: "Thỏa thuận hợp tác mở ra gói hỗ trợ hạ tầng số toàn diện và không gian sáng tạo tiêu chuẩn quốc tế cho các dự án thành viên.",
+          content: [
+            "Sáng ngày 04/12/2026, đại diện Ban điều hành NOVA HUB và CloudNex Labs đã chính thức ký kết biên bản ghi nhớ hợp tác chiến lược kéo dài 2 năm.",
+            "Theo thỏa thuận, CloudNex Labs sẽ tài trợ toàn bộ hạ tầng lưu trữ đám mây, công cụ quản trị dự án và hỗ trợ cố vấn kỹ thuật cho các sản phẩm số do thành viên NOVA HUB phát triển.",
+            "Đây là bước đệm quan trọng giúp tổ chức nâng cao năng lực chuyển đổi số và tối ưu hiệu suất làm việc liên ban."
+          ]
+        },
+        {
+          id: "n4",
+          title: "Lịch nghỉ lễ và quy định trực kênh thông tin dịp cuối năm 2026",
+          category: "Thông báo",
+          date: "01/12/2026",
+          readTime: "2 phút đọc",
+          featured: false,
+          gradient: "linear-gradient(135deg, #1E293B 0%, #475569 100%)",
+          excerpt: "Ban Điều hành thông báo lịch hoạt động văn phòng, thời gian phản hồi email đối tác và kế hoạch tổng kết quý IV.",
+          content: [
+            "Để đảm bảo công tác tổng kết cuối năm diễn ra thuận lợi, văn phòng NOVA HUB sẽ tạm ngưng tiếp khách trực tiếp từ ngày 30/12/2026 đến hết ngày 02/01/2027.",
+            "Các kênh tiếp nhận trực tuyến như Email và Hotline khẩn cấp vẫn duy trì nhân sự trực hỗ trợ trong khung giờ hành chính.",
+            "Kính chúc toàn thể thành viên, đối tác và cộng đồng một mùa lễ hội an lành và tràn đầy năng lượng."
+          ]
+        },
+        {
+          id: "n5",
+          title: "Tổng kết chuỗi Workshop 'Thiết kế Hệ thống Thị giác Hiện đại'",
+          category: "Tin tức",
+          date: "22/11/2026",
+          readTime: "5 phút đọc",
+          featured: false,
+          gradient: "linear-gradient(135deg, #EB2F33 0%, #F97316 100%)",
+          excerpt: "Hơn 300 người tham dự đã cùng thực hành xây dựng bảng màu, lưới bố cục và ngôn ngữ thiết kế đa nền tảng cùng Giám đốc Sáng tạo.",
+          content: [
+            "Chuỗi 3 buổi Workshop chuyên sâu do Ban Truyền thông & Thiết kế phối hợp cùng Ban Chuyên môn tổ chức đã khép lại với nhiều sản phẩm thực hành ấn tượng.",
+            "Người tham dự được hướng dẫn trực tiếp cách phối màu tương phản cao, ứng dụng hiệu ứng kính mờ (glassmorphism) và giữ độ sắc nét của typography tiếng Việt trên cả web lẫn ấn phẩm in ấn.",
+            "Toàn bộ tài liệu slide và bộ mẫu thực hành đã được chia sẻ miễn phí cho cộng đồng thành viên."
+          ]
+        }
+      ],
+
+      // --- THÔNG TIN LIÊN HỆ (CONTACT) ---
+      contact: {
+        address: "Tầng 12, Tòa nhà Sáng Tạo, 68 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
+        email: "contact@novahub.vn",
+        hotline: "028 7300 8899",
+        hours: "Thứ 2 – Thứ 6: 08:30 – 18:00",
+        socials: [
+          { name: "Facebook", handle: "fb.com/novahub.vn", icon: "globe" },
+          { name: "Instagram", handle: "@novahub.official", icon: "instagram" },
+          { name: "LinkedIn", handle: "NOVA HUB Vietnam", icon: "linkedin" }
+        ]
+      }
+    };
+
+    /* ========================================================================
+       2. TRẠNG THÁI ỨNG DỤNG (STATE)
+       ======================================================================== */
+    const state = {
+      theme: localStorage.getItem('novahub_theme') || 'midnight',
+      selectedTeamId: DATA.teams[0].id,
+      newsCategory: 'Tất cả',
+      newsQuery: '',
+      contactSubject: 'Hợp tác Partner'
+    };
+
+    /* ========================================================================
+       3. QUẢN LÝ 3 BỘ GIAO DIỆN (THEME SWITCHER)
+       ======================================================================== */
+    function setTheme(themeName) {
+      state.theme = themeName;
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('novahub_theme', themeName);
+      updateThemeButtons();
+    }
+
+    function updateThemeButtons() {
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const isActive = btn.dataset.themeBtn === state.theme;
+        if (isActive) {
+          btn.style.background = 'var(--accent-primary)';
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.background = 'transparent';
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+    }
+
+    /* ========================================================================
+       4. ĐIỀU HƯỚNG ĐA TRANG (HASH ROUTER)
+       ======================================================================== */
+    function parseHash() {
+      const raw = (window.location.hash || '#home').replace(/^#/, '');
+      const parts = raw.split('/').filter(Boolean);
+      const page = parts[0] || 'home';
+      const sub = parts[1] || '';
+      return { page, sub };
+    }
+
+    function navigateTo(hash, extra = {}) {
+      if (extra.teamId) state.selectedTeamId = extra.teamId;
+      if (extra.contactSubject) state.contactSubject = extra.contactSubject;
+      if (window.location.hash === hash) {
+        renderCurrentRoute();
+      } else {
+        window.location.hash = hash;
+      }
+    }
+
+    function updateActiveNav(page) {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isCurrent = link.dataset.nav === page;
+        if (isCurrent) {
+          link.style.background = 'var(--badge-bg)';
+          link.style.color = 'var(--accent-primary)';
+          link.classList.add('font-bold');
+        } else {
+          link.style.background = 'transparent';
+          link.style.color = 'var(--text-primary)';
+          link.classList.remove('font-bold');
+        }
+      });
+    }
+
+    function renderBreadcrumb(items) {
+      return `
+        <nav class="flex items-center gap-2 text-xs sm:text-sm mb-6" style="color: var(--text-muted);" aria-label="Breadcrumb">
+          <a href="#home" class="hover:underline inline-flex items-center gap-1">
+            <i data-lucide="home" class="w-3.5 h-3.5"></i> Trang chủ
+          </a>
+          ${items.map((item, idx) => `
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-60"></i>
+            ${idx === items.length - 1
+              ? `<span class="font-semibold" style="color: var(--text-primary);">${item.label}</span>`
+              : `<a href="${item.href}" class="hover:underline">${item.label}</a>`
+            }
+          `).join('')}
+        </nav>
+      `;
+    }
+
+    function renderCurrentRoute() {
+      const { page, sub } = parseHash();
+      const root = document.getElementById('appRoot');
+      updateActiveNav(page);
+
+      let html = '';
+      if (page === 'home') {
+        html = renderHomePage();
+      } else if (page === 'about') {
+        const validSub = ['board', 'mission', 'partners'].includes(sub) ? sub : 'board';
+        html = renderAboutPage(validSub);
+      } else if (page === 'teams') {
+        if (sub && DATA.teams.some(t => t.id === sub)) {
+          state.selectedTeamId = sub;
+        }
+        html = renderTeamsPage();
+      } else if (page === 'news') {
+        html = renderNewsPage();
+      } else if (page === 'contact') {
+        html = renderContactPage();
+      } else {
+        html = renderHomePage();
+      }
+
+      root.innerHTML = `<div class="page-enter">${html}</div>`;
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      // Nếu có gắn sự kiện sau khi render
+      if (page === 'home') bindHomeSearch();
+      if (page === 'news') bindNewsFilters();
+      if (page === 'contact') bindContactForm();
+    }
+
+    /* ========================================================================
+       5. TRANG CHỦ (#home): VISUAL + TÌM KIẾM THỜI GIAN THỰC + PORTAL BENTO
+       ======================================================================== */
+    function renderHomePage() {
+      const latestNews = DATA.news[0];
+      return `
+        <!-- KHỐI VISUAL CHỦ ĐẠO + THANH TÌM KIẾM TOÀN TRANG -->
+        <section class="relative overflow-hidden rounded-[28px] border p-6 sm:p-10 lg:p-14 mb-8 shadow-2xl"
+                 style="background: var(--hero-bg); border-color: var(--border-subtle);">
+          <!-- Lớp kính sọc dọc (Fluted Glass) -->
+          <div class="fluted-overlay absolute inset-0"></div>
+
+          <div class="relative z-10 max-w-3xl mx-auto text-center text-white">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-6 border border-white/25 bg-white/10 backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>CỔNG THÔNG TIN CHÍNH THỨC • ${DATA.orgName}</span>
+            </div>
+
+            <h1 class="hero-title text-3xl sm:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight text-white">
+              Kiến tạo với tốc độ <br class="hidden sm:block" />
+              của <span class="serif-accent">Tư duy mới.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base lg:text-lg text-white/85 max-w-xl mx-auto mb-8 leading-relaxed">
+              Tra cứu nhanh thông tin hoạt động, khám phá cơ cấu 5 tổ đội chuyên môn, đội ngũ điều hành và các bản tin mới nhất tại một điểm chạm duy nhất.
+            </p>
+
+            <!-- THANH TÌM KIẾM TOÀN TRANG (LIVE SEARCH) -->
+            <div class="relative max-w-2xl mx-auto text-left">
+              <div class="flex items-center gap-3 px-4 sm:px-5 py-3.5 rounded-2xl border border-white/30 bg-black/25 backdrop-blur-xl shadow-xl focus-within:border-white/70 transition-all">
+                <i data-lucide="search" class="w-5 h-5 text-white/80 shrink-0"></i>
+                <input id="globalSearchInput" type="text" autocomplete="off"
+                       placeholder="Tìm kiếm tin tức, ban hoạt động, thành viên điều hành..."
+                       class="w-full bg-transparent text-white placeholder-white/65 text-sm sm:text-base focus:outline-none" />
+                <button id="clearSearchBtn" type="button" class="hidden p-1 rounded-full hover:bg-white/15 text-white/80">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Bảng kết quả tìm kiếm trực tiếp -->
+              <div id="globalSearchResults"
+                   class="hidden absolute left-0 right-0 top-full mt-2 rounded-2xl border p-2 shadow-2xl z-40 max-h-80 overflow-y-auto"
+                   style="background: var(--bg-page); border-color: var(--border-subtle); color: var(--text-primary);">
+              </div>
+
+              <!-- Các chip gợi ý nhanh -->
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+                <span class="text-xs text-white/70 mr-1">Gợi ý nhanh:</span>
+                ${['Summit', 'Tuyển thành viên', 'Truyền thông', 'Chủ tịch', 'Đối ngoại'].map(chip => `
+                  <button type="button" onclick="applySearchChip('${chip}')"
+                          class="px-3 py-1 rounded-full text-xs font-medium bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-colors">
+                    ${chip}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CỔNG ĐIỀU HƯỚNG NHANH (PORTAL BENTO 4 THẺ) -->
+        <section>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="section-heading text-lg sm:text-xl font-bold">Truy cập nhanh các phân khu</h2>
+            <span class="text-xs font-medium" style="color: var(--text-muted);">4 chuyên mục trọng tâm</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Thẻ 1: Tin nổi bật mới nhất -->
+            <button type="button" onclick="openArticleModal('${latestNews.id}')"
+                    class="surface-card p-6 text-left flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase" style="background: var(--badge-bg); color: var(--badge-text);">
+                    Tin mới nhất
+                  </span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="color: var(--accent-primary);"></i>
+                </div>
+                <h3 class="font-bold text-base mb-2 line-clamp-2">${latestNews.title}</h3>
+                <p class="text-xs leading-relaxed line-clamp-2" style="color: var(--text-secondary);">${latestNews.excerpt}</p>
+              </div>
+              <div class="mt-5 pt-3 border-t text-xs font-medium flex items-center justify-between" style="border-color: var(--border-subtle); color: var(--text-muted);">
+                <span>${latestNews.date}</span>
+                <span>Đọc ngay</span>
+              </div>
+            </button>
+
+            <!-- Thẻ 2: Khám phá Tổ đội -->
+            <a href="#teams" class="surface-card p-6 text-left flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--badge-bg); color: var(--accent-primary);">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="color: var(--accent-primary);"></i>
+                </div>
+                <h3 class="font-bold text-base mb-2">Khám phá Tổ đội</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                  Tìm hiểu 5 Ban chuyên môn: Truyền thông, Sự kiện, Chuyên môn, Đối ngoại và Nhân sự.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t text-xs font-semibold flex items-center justify-between" style="border-color: var(--border-subtle); color: var(--accent-primary);">
+                <span>5 Ban hoạt động</span>
+                <span>120+ thành viên</span>
+              </div>
+            </a>
+
+            <!-- Thẻ 3: Ban điều hành -->
+            <a href="#about/board" class="surface-card p-6 text-left flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--badge-bg); color: var(--accent-primary);">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="color: var(--accent-primary);"></i>
+                </div>
+                <h3 class="font-bold text-base mb-2">Ban điều hành</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                  Gặp gỡ đội ngũ lãnh đạo nòng cốt định hướng chiến lược và dẫn dắt tổ chức.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t text-xs font-medium flex items-center justify-between" style="border-color: var(--border-subtle); color: var(--text-muted);">
+                <span>Hồ sơ lãnh đạo</span>
+                <span>Xem chi tiết</span>
+              </div>
+            </a>
+
+            <!-- Thẻ 4: Kết nối Đối tác -->
+            <a href="#about/partners" class="surface-card p-6 text-left flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--badge-bg); color: var(--accent-primary);">
+                    <i data-lucide="handshake" class="w-5 h-5"></i>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="color: var(--accent-primary);"></i>
+                </div>
+                <h3 class="font-bold text-base mb-2">Kết nối Đối tác</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                  Mạng lưới 18+ đối tác chiến lược, đơn vị đồng hành và bảo trợ truyền thông.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t text-xs font-medium flex items-center justify-between" style="border-color: var(--border-subtle); color: var(--text-muted);">
+                <span>Hợp tác cùng NOVA</span>
+                <span>Khám phá</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
+    function bindHomeSearch() {
+      const input = document.getElementById('globalSearchInput');
+      const resultsBox = document.getElementById('globalSearchResults');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (!input) return;
+
+      const performSearch = () => {
+        const q = input.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', !q);
+
+        if (!q) {
+          resultsBox.classList.add('hidden');
+          resultsBox.innerHTML = '';
+          return;
+        }
+
+        const matchedNews = DATA.news.filter(n =>
+          n.title.toLowerCase().includes(q) || n.category.toLowerCase().includes(q) || n.excerpt.toLowerCase().includes(q)
+        );
+        const matchedTeams = DATA.teams.filter(t =>
+          t.name.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q) || t.lead.toLowerCase().includes(q)
+        );
+        const matchedBoard = DATA.board.filter(b =>
+          b.name.toLowerCase().includes(q) || b.role.toLowerCase().includes(q) || b.skills.some(s => s.toLowerCase().includes(q))
+        );
+
+        const total = matchedNews.length + matchedTeams.length + matchedBoard.length;
+        if (total === 0) {
+          resultsBox.innerHTML = `
+            <div class="p-4 text-center text-sm" style="color: var(--text-muted);">
+              Không tìm thấy kết quả phù hợp cho "<strong>${input.value}</strong>".
+            </div>
+          `;
+          resultsBox.classList.remove('hidden');
+          return;
+        }
+
+        let html = '';
+        if (matchedNews.length) {
+          html += `<div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Bảng tin (${matchedNews.length})</div>`;
+          html += matchedNews.map(n => `
+            <button type="button" onclick="openArticleModal('${n.id}')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between gap-3 transition-colors">
+              <div>
+                <div class="text-sm font-semibold">${n.title}</div>
+                <div class="text-xs" style="color: var(--text-muted);">${n.category} • ${n.date}</div>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 opacity-60"></i>
+            </button>
+          `).join('');
+        }
+        if (matchedTeams.length) {
+          html += `<div class="px-3 py-1.5 mt-1 text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Ban hoạt động (${matchedTeams.length})</div>`;
+          html += matchedTeams.map(t => `
+            <button type="button" onclick="navigateTo('#teams/${t.id}')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between gap-3 transition-colors">
+              <div>
+                <div class="text-sm font-semibold">${t.name}</div>
+                <div class="text-xs" style="color: var(--text-muted);">Trưởng ban: ${t.lead} • ${t.membersCount} thành viên</div>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 opacity-60"></i>
+            </button>
+          `).join('');
+        }
+        if (matchedBoard.length) {
+          html += `<div class="px-3 py-1.5 mt-1 text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Ban điều hành (${matchedBoard.length})</div>`;
+          html += matchedBoard.map(b => `
+            <button type="button" onclick="navigateTo('#about/board')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between gap-3 transition-colors">
+              <div>
+                <div class="text-sm font-semibold">${b.name}</div>
+                <div class="text-xs" style="color: var(--text-muted);">${b.role}</div>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 opacity-60"></i>
+            </button>
+          `).join('');
+        }
+
+        resultsBox.innerHTML = html;
+        resultsBox.classList.remove('hidden');
+        lucide.createIcons();
+      };
+
+      input.addEventListener('input', performSearch);
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        performSearch();
+        input.focus();
+      });
+
+      // Ẩn kết quả khi bấm ra ngoài
+      document.addEventListener('click', (e) => {
+        if (!input.contains(e.target) && !resultsBox.contains(e.target)) {
+          resultsBox.classList.add('hidden');
+        }
+      });
+    }
+
+    function applySearchChip(keyword) {
+      const input = document.getElementById('globalSearchInput');
+      if (!input) return;
+      input.value = keyword;
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    }
+
+    /* ========================================================================
+       6. TRANG ABOUT (#about/board | #about/mission | #about/partners)
+       ======================================================================== */
+    function renderAboutPage(activeTab) {
+      const tabLabels = {
+        board: 'Ban điều hành',
+        mission: 'Mục tiêu hoạt động',
+        partners: 'Partner'
+      };
+
+      let subContent = '';
+
+      if (activeTab === 'board') {
+        subContent = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${DATA.board.map(member => `
+              <article class="surface-card p-6 flex flex-col justify-between">
+                <div>
+                  <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-xl font-extrabold mb-5 shadow-lg"
+                       style="background: ${member.gradient};">
+                    ${member.initials}
+                  </div>
+                  <h3 class="text-lg font-bold">${member.name}</h3>
+                  <div class="text-xs font-semibold uppercase tracking-wider mt-1 mb-3" style="color: var(--accent-primary);">
+                    ${member.role}
+                  </div>
+                  <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">
+                    ${member.bio}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mb-5">
+                    ${member.skills.map(skill => `
+                      <span class="px-2.5 py-1 rounded-full text-[11px] font-medium" style="background: var(--bg-input); color: var(--text-secondary);">
+                        ${skill}
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+                <button type="button" onclick="copyText('${member.email}', 'Đã sao chép email của ${member.name}')"
+                        class="btn-outline w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2">
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                  <span>Liên hệ trực tiếp</span>
+                </button>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeTab === 'mission') {
+        subContent = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
+            <!-- Sứ mệnh -->
+            <div class="surface-static p-7 lg:col-span-7 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase mb-4" style="background: var(--badge-bg); color: var(--badge-text);">
+                  Sứ mệnh cốt lõi
+                </span>
+                <h2 class="section-heading text-2xl sm:text-3xl font-extrabold mb-4 leading-snug">
+                  Trao quyền cho thế hệ kiến tạo mới
+                </h2>
+                <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+                  ${DATA.mission.statement}
+                </p>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t" style="border-color: var(--border-subtle);">
+                ${DATA.mission.metrics.map(m => `
+                  <div>
+                    <div class="text-2xl font-extrabold" style="color: var(--accent-primary);">${m.value}</div>
+                    <div class="text-xs mt-0.5" style="color: var(--text-muted);">${m.label}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Tầm nhìn -->
+            <div class="surface-static p-7 lg:col-span-5 flex flex-col justify-between relative overflow-hidden"
+                 style="background: var(--hero-bg); color: #FFFFFF;">
+              <div class="fluted-overlay absolute inset-0"></div>
+              <div class="relative z-10">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase mb-4 bg-white/15 border border-white/25">
+                  Tầm nhìn 2028
+                </span>
+                <h3 class="text-2xl font-extrabold mb-4 leading-snug">
+                  Chuẩn mực mới cho tổ chức hiện đại
+                </h3>
+                <p class="text-sm sm:text-base text-white/85 leading-relaxed">
+                  ${DATA.mission.vision}
+                </p>
+              </div>
+              <div class="relative z-10 mt-8">
+                <a href="#teams" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-900 font-bold text-xs hover:bg-white/90 transition-colors">
+                  <span>Xem cơ cấu Tổ đội</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Giá trị cốt lõi -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${DATA.mission.values.map(v => `
+              <div class="surface-card p-6">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--badge-bg); color: var(--accent-primary);">
+                  <i data-lucide="${v.icon}" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-bold text-base mb-2">${v.title}</h4>
+                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${v.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeTab === 'partners') {
+        subContent = `
+          <div class="space-y-8">
+            ${DATA.partners.map(group => `
+              <div>
+                <h3 class="section-heading text-lg font-bold mb-4 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent-primary);"></span>
+                  ${group.group}
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  ${group.items.map(p => `
+                    <div class="surface-card p-6 flex flex-col justify-between">
+                      <div>
+                        <div class="flex items-center justify-between mb-4">
+                          <div class="px-3 py-1.5 rounded-lg font-extrabold text-sm tracking-wider border"
+                               style="background: var(--bg-input); border-color: var(--border-subtle);">
+                            ${p.name}
+                          </div>
+                          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full" style="background: var(--badge-bg); color: var(--badge-text);">
+                            ${p.tag}
+                          </span>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${p.desc}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+
+            <!-- CTA Đăng ký trở thành Đối tác -->
+            <div class="surface-static p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <h3 class="section-heading text-xl sm:text-2xl font-extrabold mb-2">Đồng hành cùng ${DATA.orgName}?</h3>
+                <p class="text-sm max-w-xl" style="color: var(--text-secondary);">
+                  Chúng tôi luôn chào đón các doanh nghiệp, đơn vị truyền thông và tổ chức giáo dục cùng kiến tạo các dự án giá trị.
+                </p>
+              </div>
+              <button type="button" onclick="navigateTo('#contact', { contactSubject: 'Hợp tác Partner' })"
+                      class="btn-primary px-6 py-3.5 text-sm inline-flex items-center gap-2 shrink-0">
+                <span>Đăng ký trở thành Đối tác</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        ${renderBreadcrumb([{ label: 'About', href: '#about/board' }, { label: tabLabels[activeTab] }])}
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h1 class="section-heading text-3xl sm:text-4xl font-extrabold mb-2">Về ${DATA.orgName}</h1>
+            <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+              Tìm hiểu con người, định hướng phát triển và mạng lưới đối tác của chúng tôi.
+            </p>
+          </div>
+
+          <!-- Thanh Sub-tab đồng bộ với Dropdown -->
+          <div class="inline-flex p-1.5 rounded-2xl border self-start" style="background: var(--bg-input); border-color: var(--border-subtle);">
+            ${Object.entries(tabLabels).map(([key, label]) => `
+              <a href="#about/${key}"
+                 class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all"
+                 style="${activeTab === key
+                   ? 'background: var(--accent-primary); color: #FFFFFF;'
+                   : 'color: var(--text-secondary);'}">
+                ${label}
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+        ${subContent}
+      `;
+    }
+
+    /* ========================================================================
+       7. TRANG BAN HOẠT ĐỘNG / TỔ ĐỘI (#teams)
+       ======================================================================== */
+    function renderTeamsPage() {
+      const currentTeam = DATA.teams.find(t => t.id === state.selectedTeamId) || DATA.teams[0];
+
+      return `
+        ${renderBreadcrumb([{ label: 'Ban hoạt động / Tổ đội' }])}
+
+        <div class="mb-8">
+          <h1 class="section-heading text-3xl sm:text-4xl font-extrabold mb-2">Ban hoạt động & Tổ đội</h1>
+          <p class="text-sm sm:text-base max-w-2xl" style="color: var(--text-secondary);">
+            Chọn từng Ban bên dưới để xem vai trò chuyên môn, các hạng mục phụ trách, dự án tiêu biểu và quy mô nhân sự.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Danh sách 5 Ban tương tác -->
+          <div class="lg:col-span-4 space-y-2.5">
+            ${DATA.teams.map(team => {
+              const isSelected = team.id === currentTeam.id;
+              return `
+                <button type="button" onclick="selectTeam('${team.id}')"
+                        class="w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-3"
+                        style="background: ${isSelected ? 'var(--bg-card-hover)' : 'var(--bg-card)'};
+                               border-color: ${isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)'};">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                         style="background: ${isSelected ? 'var(--accent-primary)' : 'var(--badge-bg)'};
+                                color: ${isSelected ? '#FFFFFF' : 'var(--accent-primary)'};">
+                      <i data-lucide="${team.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="font-bold text-sm">${team.name}</div>
+                      <div class="text-xs mt-0.5" style="color: var(--text-muted);">${team.membersCount} thành viên</div>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 ${isSelected ? 'opacity-100' : 'opacity-40'}"></i>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Bảng chi tiết của Ban đang chọn -->
+          <div class="lg:col-span-8 surface-static p-6 sm:p-8 page-enter">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-6 mb-6 border-b" style="border-color: var(--border-subtle);">
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg"
+                     style="background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));">
+                  <i data-lucide="${currentTeam.icon}" class="w-7 h-7"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Đơn vị chuyên môn</span>
+                  <h2 class="section-heading text-2xl sm:text-3xl font-extrabold">${currentTeam.name}</h2>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <div class="px-3.5 py-2 rounded-xl border" style="background: var(--bg-input); border-color: var(--border-subtle);">
+                  <span class="block" style="color: var(--text-muted);">Trưởng ban</span>
+                  <span class="font-bold text-sm">${currentTeam.lead}</span>
+                </div>
+                <div class="px-3.5 py-2 rounded-xl border" style="background: var(--bg-input); border-color: var(--border-subtle);">
+                  <span class="block" style="color: var(--text-muted);">Quy mô</span>
+                  <span class="font-bold text-sm">${currentTeam.membersCount} thành viên</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base leading-relaxed mb-7" style="color: var(--text-secondary);">
+              ${currentTeam.summary}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <!-- Hạng mục phụ trách -->
+              <div class="p-5 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-subtle);">
+                <h3 class="font-bold text-sm uppercase tracking-wider mb-3.5 flex items-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+                  Hạng mục phụ trách
+                </h3>
+                <ul class="space-y-2.5 text-sm" style="color: var(--text-secondary);">
+                  ${currentTeam.responsibilities.map(item => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background: var(--accent-primary);"></span>
+                      <span>${item}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <!-- Dự án tiêu biểu -->
+              <div class="p-5 rounded-2xl border" style="background: var(--bg-input); border-color: var(--border-subtle);">
+                <h3 class="font-bold text-sm uppercase tracking-wider mb-3.5 flex items-center gap-2">
+                  <i data-lucide="award" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+                  Dự án tiêu biểu
+                </h3>
+                <div class="space-y-2.5">
+                  ${currentTeam.projects.map((proj, i) => `
+                    <div class="p-3 rounded-xl border flex items-center gap-3" style="background: var(--bg-card); border-color: var(--border-subtle);">
+                      <span class="text-xs font-extrabold w-6 h-6 rounded-lg flex items-center justify-center" style="background: var(--badge-bg); color: var(--badge-text);">0${i + 1}</span>
+                      <span class="text-sm font-semibold">${proj}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-5 border-t" style="border-color: var(--border-subtle);">
+              <div class="text-sm" style="color: var(--text-secondary);">
+                Bạn muốn đóng góp năng lực cho <strong>${currentTeam.name}</strong>?
+              </div>
+              <button type="button" onclick="navigateTo('#contact', { contactSubject: 'Tham gia Ban hoạt động' })"
+                      class="btn-primary px-6 py-3 text-sm inline-flex items-center gap-2">
+                <span>Đăng ký tham gia Ban này</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectTeam(teamId) {
+      state.selectedTeamId = teamId;
+      window.location.hash = `#teams/${teamId}`;
+    }
+
+    /* ========================================================================
+       8. TRANG THÔNG TIN / BẢNG TIN (#news) + BỘ LỌC + ĐỌC BÀI CHI TIẾT
+       ======================================================================== */
+    function renderNewsPage() {
+      const categories = ['Tất cả', 'Tin tức', 'Thông báo', 'Sự kiện', 'Tuyển dụng'];
+      const filtered = DATA.news.filter(item => {
+        const matchCat = state.newsCategory === 'Tất cả' || item.category === state.newsCategory;
+        const q = state.newsQuery.trim().toLowerCase();
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.excerpt.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const featured = filtered[0];
+      const others = filtered.slice(1);
+
+      return `
+        ${renderBreadcrumb([{ label: 'Thông tin / Bảng tin' }])}
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+          <div>
+            <h1 class="section-heading text-3xl sm:text-4xl font-extrabold mb-2">Thông tin & Bảng tin</h1>
+            <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+              Cập nhật các tin tức hoạt động, thông báo chính thức, sự kiện và đợt tuyển thành viên mới nhất.
+            </p>
+          </div>
+
+          <!-- Ô tìm kiếm riêng của trang Bảng tin -->
+          <div class="relative w-full lg:w-80">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60"></i>
+            <input id="newsSearchInput" type="text" value="${state.newsQuery}"
+                   placeholder="Lọc nhanh bài viết..."
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm focus:outline-none"
+                   style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);" />
+          </div>
+        </div>
+
+        <!-- Bộ lọc danh mục -->
+        <div class="flex flex-wrap gap-2 mb-8">
+          ${categories.map(cat => `
+            <button type="button" onclick="setNewsCategory('${cat}')"
+                    class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all"
+                    style="${state.newsCategory === cat
+                      ? 'background: var(--accent-primary); color: #FFFFFF; border-color: var(--accent-primary);'
+                      : 'background: var(--bg-input); color: var(--text-secondary); border-color: var(--border-subtle);'}">
+              ${cat}
+            </button>
+          `).join('')}
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="surface-static p-12 text-center">
+            <i data-lucide="file-search" class="w-10 h-10 mx-auto mb-3 opacity-50"></i>
+            <p class="font-semibold mb-1">Không có bài viết nào phù hợp</p>
+            <p class="text-sm" style="color: var(--text-muted);">Thử chọn danh mục khác hoặc xóa từ khóa tìm kiếm.</p>
+          </div>
+        ` : `
+          <!-- BÀI VIẾT TIÊU ĐIỂM (FEATURED STORY) -->
+          <article onclick="openArticleModal('${featured.id}')"
+                   class="surface-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 mb-7 cursor-pointer group">
+            <div class="lg:col-span-5 min-h-[220px] p-7 flex flex-col justify-between relative overflow-hidden text-white"
+                 style="background: ${featured.gradient};">
+              <div class="fluted-overlay absolute inset-0"></div>
+              <span class="relative z-10 inline-block self-start px-3 py-1 rounded-full text-xs font-bold uppercase bg-black/30 backdrop-blur-md">
+                Tiêu điểm • ${featured.category}
+              </span>
+              <div class="relative z-10 text-xs font-medium text-white/85 flex items-center gap-3">
+                <span>${featured.date}</span>
+                <span>•</span>
+                <span>${featured.readTime}</span>
+              </div>
+            </div>
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <h2 class="section-heading text-2xl sm:text-3xl font-extrabold mb-3 group-hover:underline">
+                  ${featured.title}
+                </h2>
+                <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--text-secondary);">
+                  ${featured.excerpt}
+                </p>
+              </div>
+              <div class="inline-flex items-center gap-2 text-sm font-bold" style="color: var(--accent-primary);">
+                <span>Đọc toàn bộ bài viết</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+              </div>
+            </div>
+          </article>
+
+          <!-- LƯỚI BÀI VIẾT PHÍA DƯỚI -->
+          ${others.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${others.map(post => `
+                <article onclick="openArticleModal('${post.id}')"
+                         class="surface-card overflow-hidden flex flex-col justify-between cursor-pointer group">
+                  <div>
+                    <div class="h-32 p-4 flex items-start justify-between relative overflow-hidden"
+                         style="background: ${post.gradient};">
+                      <div class="fluted-overlay absolute inset-0"></div>
+                      <span class="relative z-10 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-black/30 text-white backdrop-blur-md">
+                        ${post.category}
+                      </span>
+                    </div>
+                    <div class="p-5">
+                      <div class="flex items-center gap-2 text-xs mb-2.5" style="color: var(--text-muted);">
+                        <span>${post.date}</span>
+                        <span>•</span>
+                        <span>${post.readTime}</span>
+                      </div>
+                      <h3 class="font-bold text-base mb-2 leading-snug group-hover:underline">${post.title}</h3>
+                      <p class="text-xs sm:text-sm leading-relaxed line-clamp-3" style="color: var(--text-secondary);">${post.excerpt}</p>
+                    </div>
+                  </div>
+                  <div class="px-5 pb-5 pt-2 text-xs font-bold inline-flex items-center gap-1.5" style="color: var(--accent-primary);">
+                    <span>Xem chi tiết</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          ` : ''}
+        `}
+      `;
+    }
+
+    function bindNewsFilters() {
+      const input = document.getElementById('newsSearchInput');
+      if (!input) return;
+      input.addEventListener('input', (e) => {
+        state.newsQuery = e.target.value;
+        renderCurrentRoute();
+        const newInput = document.getElementById('newsSearchInput');
+        if (newInput) {
+          newInput.focus();
+          newInput.setSelectionRange(newInput.value.length, newInput.value.length);
+        }
+      });
+    }
+
+    function setNewsCategory(cat) {
+      state.newsCategory = cat;
+      renderCurrentRoute();
+    }
+
+    /* MODAL ĐỌC BÀI VIẾT CHI TIẾT */
+    function openArticleModal(articleId) {
+      const post = DATA.news.find(n => n.id === articleId);
+      if (!post) return;
+
+      const related = DATA.news.filter(n => n.id !== articleId).slice(0, 2);
+      const modal = document.getElementById('articleModal');
+      const content = document.getElementById('articleModalContent');
+
+      content.innerHTML = `
+        <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b" style="border-color: var(--border-subtle);">
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="px-3 py-1 rounded-full font-bold uppercase" style="background: var(--badge-bg); color: var(--badge-text);">
+              ${post.category}
+            </span>
+            <span style="color: var(--text-muted);">${post.date} • ${post.readTime}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="copyText(window.location.href, 'Đã sao chép liên kết bài viết')"
+                    class="btn-outline px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
+              <i data-lucide="link" class="w-3.5 h-3.5"></i>
+              <span>Sao chép link</span>
+            </button>
+            <button type="button" onclick="closeArticleModal()" class="p-2 rounded-xl" style="background: var(--bg-input);" aria-label="Đóng">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="h-40 rounded-2xl mb-6 relative overflow-hidden" style="background: ${post.gradient};">
+          <div class="fluted-overlay absolute inset-0"></div>
+        </div>
+
+        <h2 class="section-heading text-2xl sm:text-3xl font-extrabold mb-5 leading-snug">${post.title}</h2>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed mb-8" style="color: var(--text-secondary);">
+          ${post.content.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        <div class="pt-6 border-t" style="border-color: var(--border-subtle);">
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Bài viết liên quan</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${related.map(r => `
+              <button type="button" onclick="openArticleModal('${r.id}')"
+                      class="p-3.5 rounded-xl border text-left hover:bg-white/5 transition-colors"
+                      style="border-color: var(--border-subtle);">
+                <div class="text-[11px] font-semibold mb-1" style="color: var(--accent-primary);">${r.category} • ${r.date}</div>
+                <div class="text-sm font-bold line-clamp-2">${r.title}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('articleModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* ========================================================================
+       9. TRANG LIÊN HỆ / CONTACT (#contact)
+       ======================================================================== */
+    function renderContactPage() {
+      const c = DATA.contact;
+      const subjects = ['Hợp tác Partner', 'Tham gia Ban hoạt động', 'Truyền thông', 'Khác'];
+
+      return `
+        ${renderBreadcrumb([{ label: 'Liên hệ / Contact' }])}
+
+        <div class="mb-8">
+          <h1 class="section-heading text-3xl sm:text-4xl font-extrabold mb-2">Liên hệ & Kết nối</h1>
+          <p class="text-sm sm:text-base max-w-2xl" style="color: var(--text-secondary);">
+            Gửi yêu cầu hợp tác, đăng ký tham gia tổ đội hoặc kết nối trực tiếp với Ban Điều hành của chúng tôi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Cột trái: Thông tin liên hệ + Copy nhanh -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="surface-static p-6 space-y-5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--badge-bg); color: var(--accent-primary);">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Văn phòng</div>
+                    <div class="text-sm font-medium leading-relaxed">${c.address}</div>
+                  </div>
+                </div>
+                <button type="button" onclick="copyText('${c.address}', 'Đã sao chép địa chỉ')" class="p-2 rounded-lg hover:bg-white/10 shrink-0" title="Sao chép">
+                  <i data-lucide="copy" class="w-4 h-4 opacity-70"></i>
+                </button>
+              </div>
+
+              <div class="flex items-start justify-between gap-3 pt-4 border-t" style="border-color: var(--border-subtle);">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--badge-bg); color: var(--accent-primary);">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Email chính thức</div>
+                    <div class="text-sm font-semibold">${c.email}</div>
+                  </div>
+                </div>
+                <button type="button" onclick="copyText('${c.email}', 'Đã sao chép email')" class="p-2 rounded-lg hover:bg-white/10 shrink-0" title="Sao chép">
+                  <i data-lucide="copy" class="w-4 h-4 opacity-70"></i>
+                </button>
+              </div>
+
+              <div class="flex items-start justify-between gap-3 pt-4 border-t" style="border-color: var(--border-subtle);">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--badge-bg); color: var(--accent-primary);">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Hotline</div>
+                    <div class="text-sm font-semibold">${c.hotline}</div>
+                    <div class="text-xs mt-0.5" style="color: var(--text-muted);">${c.hours}</div>
+                  </div>
+                </div>
+                <button type="button" onclick="copyText('${c.hotline}', 'Đã sao chép số hotline')" class="p-2 rounded-lg hover:bg-white/10 shrink-0" title="Sao chép">
+                  <i data-lucide="copy" class="w-4 h-4 opacity-70"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Mạng xã hội -->
+            <div class="surface-static p-6">
+              <div class="text-xs font-bold uppercase tracking-wider mb-3.5" style="color: var(--text-muted);">Kênh mạng xã hội</div>
+              <div class="space-y-2.5">
+                ${c.socials.map(s => `
+                  <button type="button" onclick="copyText('${s.handle}', 'Đã sao chép ${s.name}')"
+                          class="w-full p-3 rounded-xl border flex items-center justify-between hover:bg-white/5 transition-colors"
+                          style="border-color: var(--border-subtle);">
+                    <div class="flex items-center gap-3">
+                      <i data-lucide="${s.icon}" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+                      <span class="text-sm font-semibold">${s.name}</span>
+                    </div>
+                    <span class="text-xs" style="color: var(--text-muted);">${s.handle}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Form liên hệ tương tác -->
+          <div class="lg:col-span-7 surface-static p-6 sm:p-8">
+            <h2 class="section-heading text-xl font-bold mb-5">Gửi tin nhắn trực tuyến</h2>
+            <form id="contactForm" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold mb-1.5" for="cfName">Họ và tên *</label>
+                  <input id="cfName" type="text" required placeholder="Nguyễn Văn A"
+                         class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none"
+                         style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1.5" for="cfEmail">Email liên hệ *</label>
+                  <input id="cfEmail" type="email" required placeholder="ban@email.com"
+                         class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none"
+                         style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1.5" for="cfSubject">Chủ đề quan tâm</label>
+                <select id="cfSubject"
+                        class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none"
+                        style="background: var(--bg-page); border-color: var(--border-subtle); color: var(--text-primary);">
+                  ${subjects.map(sub => `
+                    <option value="${sub}" ${state.contactSubject === sub ? 'selected' : ''}>${sub}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1.5" for="cfMessage">Nội dung chi tiết *</label>
+                <textarea id="cfMessage" rows="5" required placeholder="Chia sẻ yêu cầu hoặc thông tin bạn muốn kết nối cùng NOVA HUB..."
+                          class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none resize-none"
+                          style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <span class="text-xs" style="color: var(--text-muted);">Chúng tôi thường phản hồi trong vòng 24 giờ làm việc.</span>
+                <button type="submit" class="btn-primary px-7 py-3.5 text-sm inline-flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Gửi yêu cầu ngay</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindContactForm() {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cfName').value.trim();
+        const email = document.getElementById('cfEmail').value.trim();
+        const message = document.getElementById('cfMessage').value.trim();
+
+        if (!name || !email || !message) {
+          showToast('Vui lòng điền đầy đủ các trường bắt buộc (*).', 'error');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showToast('Địa chỉ email chưa đúng định dạng.', 'error');
+          return;
+        }
+
+        showToast(`Cảm ơn ${name}! Yêu cầu của bạn đã được ghi nhận thành công.`, 'success');
+        form.reset();
+      });
+    }
+
+    /* ========================================================================
+       10. TIỆN ÍCH: MOBILE DRAWER, COPY-TO-CLIPBOARD & TOAST
+       ======================================================================== */
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm!', 'success');
+      } catch (err) {
+        showToast('Không thể sao chép tự động, vui lòng thử lại.', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-xl shadow-2xl border text-sm font-medium flex items-center gap-2.5 page-enter';
+      toast.style.background = type === 'error' ? '#DC2626' : '#0F172A';
+      toast.style.color = '#FFFFFF';
+      toast.style.borderColor = 'rgba(255,255,255,0.18)';
+      toast.innerHTML = `
+        <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    /* ========================================================================
+       11. KHỞI CHẠY ỨNG DỤNG
+       ======================================================================== */
+    window.addEventListener('hashchange', renderCurrentRoute);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeArticleModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTheme(state.theme);
+      renderCurrentRoute();
+    });
+  </script>
+</body>
+</html>
